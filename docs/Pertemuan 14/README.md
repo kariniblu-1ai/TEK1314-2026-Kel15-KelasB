@@ -5,12 +5,13 @@
 
 ## Tautan Cepat Deliverable Pertemuan 14
 
+- **Video Demo Live Ber-Caption (1280x800 MP4):** [docs/demo_kalta_farm_20261129.mp4](docs/demo_kalta_farm_20261129.mp4)
 - **Hardening Checklist (14/15 Selesai):** [docs/blueteam/hardening_checklist.md](docs/blueteam/hardening_checklist.md)
 - **Purple Team Loop 5 Tahap (RT-01, RT-02, RT-03 ✅):** [docs/purple-team-log.md](docs/purple-team-log.md)
 - **Galeri Bukti Blue Team & Kibana SO (38 PNG + log):** [docs/blueteam/evidence/README.md](docs/blueteam/evidence/README.md)
 - **Bukti Verifikasi Red Team Kali (11 PNG + 3 .txt):** [docs/redteam/evidence/README.md](docs/redteam/evidence/README.md)
 - **Logbook Mingguan & Changelog:** [docs/logbook.md](docs/logbook.md)
-- **Kode Replika & Konfigurasi Hardening:** [eplica/](replica/)
+- **Kode Replika & Konfigurasi Hardening:** [replica/](replica/)
 
 ---
 # TEK1314 — Simulated SOC Engagement

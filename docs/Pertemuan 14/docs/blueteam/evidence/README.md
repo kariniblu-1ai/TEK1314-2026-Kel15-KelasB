@@ -76,6 +76,7 @@ Gunakan tanggal yang sama dengan tanggal eksekusi. Untuk output terminal, simpan
 - [`SO_tahap5_status_alerts_20261129.png`](SO_tahap5_status_alerts_20261129.png) / [`SO_tahap5_alerts_20261129.txt`](SO_tahap5_alerts_20261129.txt) — hasil `so-import-pcap kalta_tahap5_20261129.pcap` (`250` dokumen di Elasticsearch: `bro_conn 135`, `bro_ssl 26`, `snort 13`, `bro_ssh 1`, `bro_http 9`).
 - [`SO_kibana_tahap5_dashboard_20261129.png`](SO_kibana_tahap5_dashboard_20261129.png), [`SO_kibana_tahap5_discover_20261129.png`](SO_kibana_tahap5_discover_20261129.png), [`SO_kibana_tahap5_snort_20261129.png`](SO_kibana_tahap5_snort_20261129.png) — tangkapan langsung Kibana Verifikasi Tahap 5 (`250` log, `119 hits` `192.168.50.20` `bro_ssh :2222`/`bro_ssl :443`, & `13 hits` Snort Nmap/PostgreSQL/MySQL/curl).
 - [`RT01_after_ufw_log_20261129.txt`](RT01_after_ufw_log_20261129.txt), [`RT02_after_target_logs_20261129.txt`](RT02_after_target_logs_20261129.txt), [`RT03_after_target_logs_20261129.txt`](RT03_after_target_logs_20261129.txt) — log deteksi langsung di `KALTA-target` saat pengujian Tahap 5 (`[UFW BLOCK]`, Nginx `limiting requests`, `sshd [preauth]`, dan `401`).
+- [`../../demo_kalta_farm_20261129.mp4`](../../demo_kalta_farm_20261129.mp4) — **video demo live ber-caption (1280x800, silent)** berisi verifikasi konfigurasi `KALTA-target` (SSH `:2222`, UFW, Fail2ban, Mosquitto TLS `:8883`, PostgreSQL RBAC, log blokir), uji browser Chrome HTTPS `:443` KALTA FARM, serta monitoring `so-status` + Kibana `KALTA-so`.
 
 ---
 
@@ -270,7 +271,7 @@ Gunakan kotak hitam/blur, bukan hanya mengecilkan gambar.
 
 - [x] Minimal 10 kontrol punya bukti before + after (14/15 selesai: 8/8 inti + B4 + C4 + A3/C3/C5/C6; A5 N/A jujur).
 - [x] Nmap before/after tersedia dan bisa dibandingkan (plus verifikasi ulang Nmap Tahap 5 setelah UFW + TLS 443/8883 dari Kali).
-- [x] Screenshot SO (alert/conn) ber-timestamp tersedia untuk Fase 2 (`377` event) maupun Verifikasi Tahap 5 (`250` event) di Kibana `KALTA-so`, dilengkapi log persisten target.
-- [ ] Semua file di folder ini sudah di-commit & push.
+- [x] Screenshot SO (alert/conn) ber-timestamp tersedia untuk Fase 2 (`377` event) maupun Verifikasi Tahap 5 (`250` event) di Kibana `KALTA-so`, dilengkapi log persisten target dan video demo [`demo_kalta_farm_20261129.mp4`](../../demo_kalta_farm_20261129.mp4).
+- [x] Semua file di folder ini sudah di-commit & push (termasuk ke folder `docs/Pertemuan 14/`).
 - [x] Link bukti sudah dimasukkan ke `hardening_checklist.md`.
 - [x] Tidak ada secret yang terlihat (session cookie & password sudah disanitasi).
