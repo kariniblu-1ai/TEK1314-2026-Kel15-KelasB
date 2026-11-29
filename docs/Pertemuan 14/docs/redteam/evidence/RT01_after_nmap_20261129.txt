@@ -1,0 +1,43 @@
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-29 03:00 -0500
+Nmap scan report for 192.168.50.20
+Host is up, received arp-response (0.0034s latency).
+
+PORT     STATE    SERVICE    REASON         VERSION
+22/tcp   filtered ssh        no-response
+80/tcp   open     http       syn-ack ttl 64 nginx
+443/tcp  open     ssl/http   syn-ack ttl 64 nginx
+1883/tcp filtered mqtt       no-response
+2222/tcp open     ssh        syn-ack ttl 64 OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
+3306/tcp filtered mysql      no-response
+5432/tcp filtered postgresql no-response
+8080/tcp filtered http-proxy no-response
+8883/tcp open     ssl/mqtt   syn-ack ttl 64
+MAC Address: 08:00:27:EE:C3:26 (Oracle VirtualBox virtual NIC)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 14.86 seconds
+HTTP/1.1 301 Moved Permanently
+Server: nginx
+Date: Sun, 29 Nov 2026 08:01:11 GMT
+Content-Type: text/html
+Content-Length: 162
+Connection: keep-alive
+Location: https://192.168.50.20/
+
+HTTP/2 302 
+server: nginx
+date: Sun, 29 Nov 2026 08:01:23 GMT
+content-type: text/html; charset=utf-8
+content-length: 199
+location: /login
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+vary: Cookie
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+

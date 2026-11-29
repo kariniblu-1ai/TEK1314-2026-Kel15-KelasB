@@ -1,0 +1,50 @@
+# B4 BEFORE â€” Default Credentials Test on Baseline KALTA FARM Replica
+# Timestamp: 2026-11-29T09:48:56+07:00
+=== Test 1: Login default admin/admin123 (HTTP 127.0.0.1:8080) ===
+HTTP/1.1 302 FOUND
+Server: gunicorn
+Date: Sun, 29 Nov 2026 02:48:58 GMT
+Connection: close
+Content-Type: text/html; charset=utf-8
+Content-Length: 207
+Location: /dashboard
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+Cache-Control: no-store
+Vary: Cookie
+Set-Cookie: session=<REDACTED_SESSION_COOKIE>; Expires=Sun, 29 Nov 2026 10:48:58 GMT; HttpOnly; Path=/; SameSite=Lax
+
+
+=== Test 2: Login default petani/petani123 (HTTP 127.0.0.1:8080) ===
+HTTP/1.1 302 FOUND
+Server: gunicorn
+Date: Sun, 29 Nov 2026 02:48:59 GMT
+Connection: close
+Content-Type: text/html; charset=utf-8
+Content-Length: 207
+Location: /dashboard
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+Cache-Control: no-store
+Vary: Cookie
+Set-Cookie: session=<REDACTED_SESSION_COOKIE>; Expires=Sun, 29 Nov 2026 10:48:59 GMT; HttpOnly; Path=/; SameSite=Lax
+
+
+=== Test 3: Baseline DEVICE_API_KEY telemetry POST ===
+HTTP/1.1 201 CREATED
+Server: gunicorn
+Date: Sun, 29 Nov 2026 02:48:59 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 124
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+Cache-Control: no-store
+
+{"created_at":"2026-11-29T09:48:59.103979+07:00","metric":"ppm","node":"node-ppm","status":"ok","unit":"ppm","value":685.0}

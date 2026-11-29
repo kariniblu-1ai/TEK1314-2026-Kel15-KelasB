@@ -1,0 +1,127 @@
+# RT-02 Detection Log â€” SSH Failed Attempts & fail2ban Bans on 192.168.50.10 (Historical)
+# Extracted: 2026-11-29T09:48:56+07:00
+=== journalctl -u ssh (Failed password / Invalid / Disconnected from 192.168.50.10) ===
+Oct 26 05:09:45 target-server sshd[4633]: Connection closed by authenticating user adminlab 192.168.50.10 port 55134 [preauth]
+Oct 26 05:10:52 target-server sshd[4710]: Failed password for adminlab from 192.168.50.10 port 53962 ssh2
+Oct 26 05:10:52 target-server sshd[4710]: Failed password for adminlab from 192.168.50.10 port 53962 ssh2
+Oct 26 05:10:52 target-server sshd[4710]: Connection closed by authenticating user adminlab 192.168.50.10 port 53962 [preauth]
+Oct 26 05:25:05 target-server sshd[4741]: Failed password for adminlab from 192.168.50.10 port 56198 ssh2
+Oct 26 05:25:05 target-server sshd[4741]: Failed password for adminlab from 192.168.50.10 port 56198 ssh2
+Oct 26 05:25:05 target-server sshd[4741]: Connection closed by authenticating user adminlab 192.168.50.10 port 56198 [preauth]
+Oct 26 07:21:48 target-server sshd[5153]: Failed password for adminlab from 192.168.50.10 port 58522 ssh2
+Oct 26 07:21:51 target-server sshd[5153]: Failed password for adminlab from 192.168.50.10 port 58522 ssh2
+Oct 26 07:21:54 target-server sshd[5153]: Failed password for adminlab from 192.168.50.10 port 58522 ssh2
+Oct 26 07:21:55 target-server sshd[5153]: Connection closed by authenticating user adminlab 192.168.50.10 port 58522 [preauth]
+Oct 26 07:22:00 target-server sshd[5155]: Failed password for adminlab from 192.168.50.10 port 34334 ssh2
+Oct 26 07:22:03 target-server sshd[5155]: Failed password for adminlab from 192.168.50.10 port 34334 ssh2
+Oct 26 07:33:12 target-server sshd[5257]: Failed password for adminlab from 192.168.50.10 port 33184 ssh2
+Oct 26 07:33:19 target-server sshd[5257]: Failed password for adminlab from 192.168.50.10 port 33184 ssh2
+Oct 26 07:33:26 target-server sshd[5257]: Failed password for adminlab from 192.168.50.10 port 33184 ssh2
+Oct 26 07:33:29 target-server sshd[5257]: Connection closed by authenticating user adminlab 192.168.50.10 port 33184 [preauth]
+Oct 26 07:34:30 target-server sshd[5265]: Failed password for adminlab from 192.168.50.10 port 40362 ssh2
+Oct 26 07:34:35 target-server sshd[5265]: Failed password for adminlab from 192.168.50.10 port 40362 ssh2
+Oct 26 07:59:01 target-server sshd[5373]: Failed password for adminlab from 192.168.50.10 port 45252 ssh2
+Oct 26 07:59:08 target-server sshd[5373]: Failed password for adminlab from 192.168.50.10 port 45252 ssh2
+Oct 26 07:59:13 target-server sshd[5373]: Failed password for adminlab from 192.168.50.10 port 45252 ssh2
+Oct 26 07:59:15 target-server sshd[5373]: Connection closed by authenticating user adminlab 192.168.50.10 port 45252 [preauth]
+Oct 26 07:59:20 target-server sshd[5375]: Failed password for adminlab from 192.168.50.10 port 48992 ssh2
+Oct 26 07:59:21 target-server sshd[5375]: Failed password for adminlab from 192.168.50.10 port 48992 ssh2
+Oct 26 07:59:21 target-server sshd[5375]: Connection closed by authenticating user adminlab 192.168.50.10 port 48992 [preauth]
+Oct 26 08:29:22 target-server sshd[5426]: Failed password for adminlab from 192.168.50.10 port 50534 ssh2
+Oct 26 08:29:24 target-server sshd[5426]: Failed password for adminlab from 192.168.50.10 port 50534 ssh2
+Oct 26 08:29:25 target-server sshd[5426]: Failed password for adminlab from 192.168.50.10 port 50534 ssh2
+Oct 26 08:29:25 target-server sshd[5426]: Connection closed by authenticating user adminlab 192.168.50.10 port 50534 [preauth]
+Oct 26 08:29:29 target-server sshd[5429]: Failed password for adminlab from 192.168.50.10 port 60216 ssh2
+Oct 26 08:29:29 target-server sshd[5429]: Failed password for adminlab from 192.168.50.10 port 60216 ssh2
+Oct 26 08:29:29 target-server sshd[5429]: Connection closed by authenticating user adminlab 192.168.50.10 port 60216 [preauth]
+Nov 13 20:20:24 target-server sshd[1244]: Disconnected from authenticating user adminlab 192.168.50.10 port 53460 [preauth]
+Nov 13 20:20:26 target-server sshd[1247]: Failed password for adminlab from 192.168.50.10 port 53476 ssh2
+Nov 13 20:20:26 target-server sshd[1246]: Failed password for adminlab from 192.168.50.10 port 53472 ssh2
+Nov 13 20:20:26 target-server sshd[1248]: Failed password for adminlab from 192.168.50.10 port 53492 ssh2
+Nov 13 20:20:26 target-server sshd[1248]: Connection closed by authenticating user adminlab 192.168.50.10 port 53492 [preauth]
+Nov 13 20:20:26 target-server sshd[1247]: Connection closed by authenticating user adminlab 192.168.50.10 port 53476 [preauth]
+Nov 13 20:20:26 target-server sshd[1246]: Connection closed by authenticating user adminlab 192.168.50.10 port 53472 [preauth]
+Nov 13 20:21:49 target-server sshd[1252]: Disconnected from authenticating user adminlab 192.168.50.10 port 49822 [preauth]
+Nov 13 20:21:52 target-server sshd[1254]: Failed password for adminlab from 192.168.50.10 port 49828 ssh2
+Nov 13 20:21:52 target-server sshd[1256]: Failed password for adminlab from 192.168.50.10 port 49844 ssh2
+Nov 15 13:22:49 target-server sshd[2288]: Disconnected from authenticating user adminlab 192.168.50.10 port 59226 [preauth]
+Nov 15 13:22:51 target-server sshd[2290]: Failed password for adminlab from 192.168.50.10 port 59236 ssh2
+Nov 15 13:22:51 target-server sshd[2291]: Failed password for adminlab from 192.168.50.10 port 59240 ssh2
+Nov 15 13:22:54 target-server sshd[2291]: Connection closed by authenticating user adminlab 192.168.50.10 port 59240 [preauth]
+Nov 15 13:22:54 target-server sshd[2290]: Connection closed by authenticating user adminlab 192.168.50.10 port 59236 [preauth]
+Nov 29 04:21:15 target-server sshd[1015]: Connection closed by authenticating user adminlab 192.168.50.10 port 40384 [preauth]
+Nov 29 04:21:38 target-server sshd[1047]: Connection closed by authenticating user adminlab 192.168.50.10 port 56598 [preauth]
+
+=== /var/log/fail2ban.log* (Found / Ban / Unban 192.168.50.10) ===
+2026-10-25 21:51:45,345 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:51:44
+2026-10-25 21:51:48,838 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:51:48
+2026-10-25 21:51:52,338 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:51:51
+2026-10-25 21:52:00,837 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:52:00
+2026-10-25 21:52:04,339 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:52:03
+2026-10-25 21:52:04,615 fail2ban.actions        [3833]: NOTICE  [sshd] Ban 192.168.50.10
+2026-10-25 21:52:08,588 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:52:08
+2026-10-25 21:52:29,337 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:52:29
+2026-10-25 21:52:33,774 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:52:33
+2026-10-25 21:52:38,838 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:52:38
+2026-10-25 21:54:06,587 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:54:06
+2026-10-25 21:54:10,338 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:54:10
+2026-10-25 21:54:16,588 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:54:16
+2026-10-25 21:54:20,837 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:54:20
+2026-10-25 21:54:25,087 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:54:24
+2026-10-25 21:54:29,837 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:54:29
+2026-10-25 21:54:36,799 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:54:36
+2026-10-25 21:54:42,587 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:54:42
+2026-10-25 21:54:48,337 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:54:47
+2026-10-25 21:54:54,838 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:54:54
+2026-10-25 21:55:09,088 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:55:08
+2026-10-25 21:55:13,838 fail2ban.filter         [3833]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 21:55:13
+2026-10-25 22:05:08,931 fail2ban.actions        [3833]: NOTICE  [sshd] Unban 192.168.50.10
+2026-10-25 22:09:31,590 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 22:09:31
+2026-10-25 22:09:37,339 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 22:09:36
+2026-10-25 22:09:43,589 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 22:09:43
+2026-10-25 22:10:52,788 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 22:10:52
+2026-10-25 22:10:52,790 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 22:10:52
+2026-10-25 22:10:52,961 fail2ban.actions        [4601]: NOTICE  [sshd] Ban 192.168.50.10
+2026-10-25 22:20:53,262 fail2ban.actions        [4601]: NOTICE  [sshd] Unban 192.168.50.10
+2026-10-25 22:25:05,841 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 22:25:05
+2026-10-25 22:25:05,845 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-25 22:25:05
+2026-10-26 00:21:48,595 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:21:48
+2026-10-26 00:21:51,837 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:21:51
+2026-10-26 00:21:55,324 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:21:54
+2026-10-26 00:22:01,049 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:22:00
+2026-10-26 00:22:03,838 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:22:03
+2026-10-26 00:22:04,246 fail2ban.actions        [4601]: NOTICE  [sshd] Ban 192.168.50.10
+2026-10-26 00:32:03,585 fail2ban.actions        [4601]: NOTICE  [sshd] Unban 192.168.50.10
+2026-10-26 00:33:12,556 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:33:12
+2026-10-26 00:33:19,215 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:33:19
+2026-10-26 00:33:27,088 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:33:26
+2026-10-26 00:34:31,047 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:34:30
+2026-10-26 00:34:35,761 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:34:35
+2026-10-26 00:34:35,775 fail2ban.actions        [4601]: NOTICE  [sshd] Ban 192.168.50.10
+2026-10-26 00:44:35,622 fail2ban.actions        [4601]: NOTICE  [sshd] Unban 192.168.50.10
+2026-10-26 00:59:01,549 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:59:01
+2026-10-26 00:59:08,219 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:59:08
+2026-10-26 00:59:13,837 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:59:13
+2026-10-26 00:59:21,088 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:59:20
+2026-10-26 00:59:21,587 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 00:59:21
+2026-10-26 00:59:21,818 fail2ban.actions        [4601]: NOTICE  [sshd] Ban 192.168.50.10
+2026-10-26 01:09:21,674 fail2ban.actions        [4601]: NOTICE  [sshd] Unban 192.168.50.10
+2026-10-26 01:29:22,592 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 01:29:22
+2026-10-26 01:29:25,338 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 01:29:24
+2026-10-26 01:29:25,837 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 01:29:25
+2026-10-26 01:29:29,837 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 01:29:29
+2026-10-26 01:29:30,337 fail2ban.filter         [4601]: INFO    [sshd] Found 192.168.50.10 - 2026-10-26 01:29:29
+2026-10-26 01:29:31,076 fail2ban.actions        [4601]: NOTICE  [sshd] Ban 192.168.50.10
+2026-10-26 01:39:30,006 fail2ban.actions        [4601]: NOTICE  [sshd] Unban 192.168.50.10
+2026-11-13 13:20:27,362 fail2ban.filter         [716]: INFO    [sshd] Found 192.168.50.10 - 2026-11-13 13:20:26
+2026-11-13 13:20:27,362 fail2ban.filter         [716]: INFO    [sshd] Found 192.168.50.10 - 2026-11-13 13:20:26
+2026-11-13 13:20:27,362 fail2ban.filter         [716]: INFO    [sshd] Found 192.168.50.10 - 2026-11-13 13:20:26
+2026-11-13 13:21:52,603 fail2ban.filter         [716]: INFO    [sshd] Found 192.168.50.10 - 2026-11-13 13:21:52
+2026-11-13 13:21:52,603 fail2ban.filter         [716]: INFO    [sshd] Found 192.168.50.10 - 2026-11-13 13:21:52
+2026-11-13 13:21:52,722 fail2ban.actions        [716]: NOTICE  [sshd] Ban 192.168.50.10
+2026-11-13 13:24:43,052 fail2ban.actions        [716]: NOTICE  [sshd] Unban 192.168.50.10
+2026-11-13 13:24:43,639 fail2ban.filter         [1520]: INFO    [sshd] Found 192.168.50.10 - 2026-11-13 13:21:52
+2026-11-13 13:24:43,836 fail2ban.actions        [1520]: NOTICE  [sshd] Restore Ban 192.168.50.10
+2026-11-13 13:31:52,360 fail2ban.actions        [1520]: NOTICE  [sshd] Unban 192.168.50.10
+2026-11-15 06:22:52,468 fail2ban.filter         [717]: INFO    [sshd] Found 192.168.50.10 - 2026-11-15 06:22:51
+2026-11-15 06:22:52,482 fail2ban.filter         [717]: INFO    [sshd] Found 192.168.50.10 - 2026-11-15 06:22:51

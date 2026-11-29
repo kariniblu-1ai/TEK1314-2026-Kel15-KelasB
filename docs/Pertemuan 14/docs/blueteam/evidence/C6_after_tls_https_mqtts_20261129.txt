@@ -1,0 +1,73 @@
+# C6 AFTER - TLS Enabled for HTTPS (443) & MQTTS (8883), Plaintext 1883 Localhost-Only
+# Timestamp: 2026-11-29T09:57:46+07:00
+=== HTTP :80 redirect to HTTPS :443 ===
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.24.0 (Ubuntu)
+Date: Sun, 29 Nov 2026 02:57:46 GMT
+Content-Type: text/html
+Content-Length: 178
+Connection: keep-alive
+Location: https://127.0.0.1/
+
+=== HTTPS :443 /health ===
+{"service":"kaltafarm-iot-dashboard","status":"ok","time":"2026-11-29T02:57:46.372747+00:00"}
+
+=== HTTPS :443 security headers & server_tokens off ===
+HTTP/2 302 
+server: nginx
+date: Sun, 29 Nov 2026 02:57:46 GMT
+content-type: text/html; charset=utf-8
+content-length: 199
+location: /login
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+vary: Cookie
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+
+=== COOKIE_SECURE in /etc/iot-dashboard.env ===
+COOKIE_SECURE=1
+=== openssl s_client TLS verification on 192.168.50.20:443 ===
+subject=CN = iot-target.lab
+issuer=CN = KALTA FARM Lab CA
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Verify return code: 0 (ok)
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Verify return code: 0 (ok)
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Verify return code: 0 (ok)
+=== openssl s_client TLS verification on 192.168.50.20:8883 (MQTTS) ===
+subject=CN = iot-target.lab
+issuer=CN = KALTA FARM Lab CA
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Verify return code: 0 (ok)
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Verify return code: 0 (ok)
+=== Certificate SAN details ===
+subject=CN = iot-target.lab
+issuer=CN = KALTA FARM Lab CA
+notBefore=Nov 29 02:57:34 2026 GMT
+notAfter=Mar  3 02:57:34 2029 GMT
+X509v3 Subject Alternative Name: 
+    DNS:iot-target.lab, DNS:target-server, DNS:localhost, IP Address:192.168.50.20, IP Address:192.168.56.20, IP Address:127.0.0.1
+=== Listening TCP sockets (1883 ONLY on 127.0.0.1; 8883 & 443 on 0.0.0.0; 8080 & 5432 ONLY on 127.0.0.1) ===
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                                                     
+LISTEN 0      511          0.0.0.0:443       0.0.0.0:*    users:(("nginx",pid=11205,fd=15),("nginx",pid=9789,fd=15))                                 
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=11205,fd=7),("nginx",pid=9789,fd=7))                                   
+LISTEN 0      200        127.0.0.1:5432      0.0.0.0:*    users:(("postgres",pid=9814,fd=6))                                                         
+LISTEN 0      4096         0.0.0.0:2222      0.0.0.0:*    users:(("sshd",pid=9748,fd=3),("systemd",pid=1,fd=180))                                    
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=4816,fd=15))                                                 
+LISTEN 0      2048       127.0.0.1:8080      0.0.0.0:*    users:(("gunicorn",pid=11217,fd=5),("gunicorn",pid=11216,fd=5),("gunicorn",pid=11212,fd=5))
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=4816,fd=17))                                                 
+LISTEN 0      100          0.0.0.0:8883      0.0.0.0:*    users:(("mosquitto",pid=11250,fd=6))                                                       
+LISTEN 0      100        127.0.0.1:1883      0.0.0.0:*    users:(("mosquitto",pid=11250,fd=5))                                                       
+LISTEN 0      511             [::]:443          [::]:*    users:(("nginx",pid=11205,fd=16),("nginx",pid=9789,fd=16))                                 
+LISTEN 0      511             [::]:80           [::]:*    users:(("nginx",pid=11205,fd=8),("nginx",pid=9789,fd=8))                                   
+LISTEN 0      4096            [::]:2222         [::]:*    users:(("sshd",pid=9748,fd=4),("systemd",pid=1,fd=181))                                    

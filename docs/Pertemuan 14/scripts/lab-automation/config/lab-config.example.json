@@ -1,0 +1,34 @@
+{
+  "_comment": "Example only. New-KaltaConfig.ps1 generates the real config from the VMs on the host.",
+  "generatedAt": "2026-01-01T00:00:00",
+  "hostRamGB": 16.0,
+  "natDuringSetup": false,
+  "hostOnly": {
+    "ip": "192.168.56.1",
+    "adapter": ""
+  },
+  "vms": {
+    "soc": {
+      "name": "Security Onion",
+      "role": "soc",
+      "memoryMB": 4096,
+      "cpus": 4,
+      "ip": "192.168.56.30"
+    },
+    "target": {
+      "name": "KALTA-target",
+      "role": "target",
+      "memoryMB": 3072,
+      "cpus": 2,
+      "ip": "192.168.56.20",
+      "sshUser": "blueadmin"
+    },
+    "kali": {
+      "name": "KALTA-kali",
+      "role": "kali",
+      "memoryMB": 2048,
+      "cpus": 2,
+      "ip": "192.168.56.10"
+    }
+  }
+}

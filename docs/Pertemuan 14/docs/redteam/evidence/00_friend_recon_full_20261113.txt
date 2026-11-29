@@ -1,0 +1,26 @@
+# Nmap 7.99 scan initiated Fri Nov 13 08:16:58 2026 as: /usr/lib/nmap/nmap --privileged -sV -sC -A -T4 -p- -oN recon_full_20261113.txt 192.168.50.20
+Nmap scan report for 192.168.50.20
+Host is up (0.0012s latency).
+Not shown: 65533 closed tcp ports (reset)
+PORT     STATE SERVICE VERSION
+80/tcp   open  http    Apache httpd 2.4.58 ((Ubuntu))
+|_http-server-header: Apache/2.4.58 (Ubuntu)
+|_http-title: Smart Auto Dosing | SOC Lab
+2222/tcp open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 f3:9f:08:0f:b7:e3:d9:26:56:ac:00:10:ed:a4:81:ec (ECDSA)
+|_  256 ef:80:21:31:39:56:8a:c7:73:93:39:98:5c:41:d8:1e (ED25519)
+MAC Address: 08:00:27:E8:04:69 (Oracle VirtualBox virtual NIC)
+Device type: general purpose|router
+Running: Linux 5.X, MikroTik RouterOS 7.X
+OS CPE: cpe:/o:linux:linux_kernel:5 cpe:/o:mikrotik:routeros:7 cpe:/o:linux:linux_kernel:5.6.3
+OS details: Linux 5.0 - 5.14, MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)
+Network Distance: 1 hop
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+TRACEROUTE
+HOP RTT     ADDRESS
+1   1.20 ms 192.168.50.20
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Nov 13 08:17:26 2026 -- 1 IP address (1 host up) scanned in 27.48 seconds

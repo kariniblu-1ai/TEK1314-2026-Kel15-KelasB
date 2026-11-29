@@ -1,0 +1,26 @@
+# A4 BEFORE â€” fail2ban Configuration & Status
+# Timestamp: 2026-11-29T09:48:56+07:00
+=== fail2ban-client status sshd ===
+Status for the jail: sshd
+|- Filter
+|  |- Currently failed:	0
+|  |- Total failed:	0
+|  `- Journal matches:	_SYSTEMD_UNIT=sshd.service + _COMM=sshd
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+   `- Banned IP list:	
+=== /etc/fail2ban/jail.local ===
+[sshd]
+enabled = true
+port = 2222
+maxretry = 3
+bantime = 600
+findtime = 300
+=== /etc/fail2ban/jail.d/sshd.local ===
+[sshd]
+enabled = true
+port = 2222
+=== fail2ban.log timezone warning check ===
+2026-11-29 08:44:24,453 fail2ban.filter         [15164]: WARNING [sshd] Detected a log entry 7h before the current time in operation mode. This looks like a timezone problem. Treating such entries as if they just happened.
+2026-11-29 08:44:24,454 fail2ban.filter         [15164]: WARNING [sshd] Please check a jail for a timing issue. Line with odd timestamp: 2026-11-29T01:44:24.047057+00:00 target-server sshd[23865]: pam_unix(sshd:session): session closed for user adminlab

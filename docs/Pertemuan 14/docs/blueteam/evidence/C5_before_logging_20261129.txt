@@ -1,0 +1,23 @@
+# C5 BEFORE â€” Logging Configuration (journald auto, PostgreSQL connection logs off)
+# Timestamp: 2026-11-29T09:48:56+07:00
+=== /etc/systemd/journald.conf Storage ===
+#Storage=auto
+=== PostgreSQL logging parameters ===
+ log_connections 
+-----------------
+ off
+(1 row)
+
+ log_disconnections 
+--------------------
+ off
+(1 row)
+
+ log_min_duration_statement 
+----------------------------
+ -1
+(1 row)
+
+=== Nginx iot_access.log ===
+-rw-r--r-- 1 root root 174 Nov 29 08:49 /var/log/nginx/iot_access.log
+-rw-r--r-- 1 root root   0 Nov 29 08:49 /var/log/nginx/iot_error.log

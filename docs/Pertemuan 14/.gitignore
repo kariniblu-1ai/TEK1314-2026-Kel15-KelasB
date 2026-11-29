@@ -1,0 +1,31 @@
+# Secrets — jangan pernah commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Dependency & cache
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+instance/
+*.db
+*.sqlite3
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# File besar (simpan di release/link, bukan git)
+*.vdi
+*.vmdk
+*.ova
+*.iso

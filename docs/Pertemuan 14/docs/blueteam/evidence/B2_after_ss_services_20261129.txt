@@ -1,0 +1,84 @@
+# B2 AFTER - Unneeded Services Disabled (apache2, mysql) & Nginx Active
+# Timestamp: 2026-11-29T09:52:38+07:00
+=== Key services status ===
+ssh                    active=active     enabled=enabled
+nginx                  active=active     enabled=enabled
+apache2                active=inactive   enabled=disabled
+postgresql             active=active     enabled=enabled
+mysql                  active=inactive   enabled=disabled
+mosquitto              active=active     enabled=enabled
+iot-dashboard          active=active     enabled=enabled
+kalta-mqtt-bridge      active=active     enabled=enabled
+fail2ban               active=active     enabled=enabled
+unattended-upgrades    active=active     enabled=enabled
+ModemManager           active=inactive   enabled=disabled
+fwupd                  active=active     enabled=static
+=== ss -tulpn (after B2, before C6 TLS) ===
+Netid State  Recv-Q Send-Q    Local Address:Port Peer Address:PortProcess                                                                               
+udp   UNCONN 0      0            127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=542,fd=16))                                            
+udp   UNCONN 0      0         127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=542,fd=14))                                            
+udp   UNCONN 0      0      10.0.4.15%enp0s9:68        0.0.0.0:*    users:(("systemd-network",pid=527,fd=25))                                            
+tcp   LISTEN 0      511             0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=3662,fd=7),("nginx",pid=3660,fd=7))                              
+tcp   LISTEN 0      200           127.0.0.1:5432      0.0.0.0:*    users:(("postgres",pid=772,fd=6))                                                    
+tcp   LISTEN 0      4096            0.0.0.0:2222      0.0.0.0:*    users:(("sshd",pid=794,fd=3),("systemd",pid=1,fd=162))                               
+tcp   LISTEN 0      100             0.0.0.0:1883      0.0.0.0:*    users:(("mosquitto",pid=814,fd=5))                                                   
+tcp   LISTEN 0      4096      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=542,fd=15))                                            
+tcp   LISTEN 0      2048          127.0.0.1:8080      0.0.0.0:*    users:(("gunicorn",pid=959,fd=5),("gunicorn",pid=958,fd=5),("gunicorn",pid=945,fd=5))
+tcp   LISTEN 0      4096         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=542,fd=17))                                            
+tcp   LISTEN 0      511                [::]:80           [::]:*    users:(("nginx",pid=3662,fd=8),("nginx",pid=3660,fd=8))                              
+tcp   LISTEN 0      4096               [::]:2222         [::]:*    users:(("sshd",pid=794,fd=4),("systemd",pid=1,fd=163))                               
+=== Enabled services count ===
+apparmor.service
+apport.service
+blk-availability.service
+cloud-config.service
+cloud-final.service
+cloud-init-local.service
+cloud-init.service
+console-setup.service
+cron.service
+dmesg.service
+e2scrub_reap.service
+fail2ban.service
+finalrd.service
+getty@.service
+gpu-manager.service
+grub-common.service
+grub-initrd-fallback.service
+iot-dashboard.service
+kalta-mqtt-bridge.service
+keyboard-setup.service
+lvm2-monitor.service
+mosquitto.service
+multipathd.service
+networkd-dispatcher.service
+nginx.service
+open-iscsi.service
+open-vm-tools.service
+pollinate.service
+postgresql.service
+rsyslog.service
+secureboot-db.service
+setvtrgb.service
+snapd.apparmor.service
+snapd.autoimport.service
+snapd.core-fixup.service
+snapd.recovery-chooser-trigger.service
+snapd.seeded.service
+snapd.service
+snapd.system-shutdown.service
+ssh.service
+ssl-cert.service
+sysstat.service
+systemd-networkd-wait-online.service
+systemd-networkd.service
+systemd-pstore.service
+systemd-resolved.service
+systemd-timesyncd.service
+thermald.service
+ua-reboot-cmds.service
+ubuntu-advantage.service
+udisks2.service
+ufw.service
+unattended-upgrades.service
+vgauth.service

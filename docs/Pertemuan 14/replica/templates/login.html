@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Login — KALTA FARM{% endblock %}
+{% block content %}
+<section class="login-wrap">
+  <div class="login-card">
+    <div class="login-icon">◈</div>
+    <h1>KALTA FARM</h1>
+    <p class="muted">Replika backend IoT · nutrisi AB Mix · ESP32-S3 (PPM/TDS, suhu, pH, level)</p>
+
+    <form method="post" action="{{ url_for('login') }}" class="form">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label>
+        <span>Username</span>
+        <input type="text" name="username" autocomplete="username" required autofocus>
+      </label>
+      <label>
+        <span>Password</span>
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="button">Masuk</button>
+    </form>
+
+    <p class="hint">
+      Gunakan akun owner/petani yang diberikan oleh admin lab.
+      Password default <strong>wajib</strong> diganti sebelum presentasi —
+      lihat <code>hardening_checklist.md</code>.
+    </p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+# C4 AFTER - PostgreSQL Least Privilege (Runtime Role: iot_app)
+# Timestamp: 2026-11-29T09:57:32+07:00
+=== Runtime DATABASE_URL (password redacted) ===
+DATABASE_URL=postgresql+psycopg2://iot_app:<REDACTED>@127.0.0.1:5432/iotdb
+=== PostgreSQL roles (\du) ===
+                               List of roles
+  Role name   |                         Attributes                         
+--------------+------------------------------------------------------------
+ dashboard_ro | 
+ iot_app      | 
+ iot_owner    | 
+ postgres     | Superuser, Create role, Create DB, Replication, Bypass RLS
+
+=== PostgreSQL iotdb table privileges (\dp) ===
+                                          Access privileges
+ Schema |        Name         |   Type   |      Access privileges      | Column privileges | Policies 
+--------+---------------------+----------+-----------------------------+-------------------+----------
+ public | device_state        | table    | iot_owner=arwdDxt/iot_owner+|                   | 
+        |                     |          | iot_app=arw/iot_owner      +|                   | 
+        |                     |          | dashboard_ro=r/iot_owner    |                   | 
+ public | device_state_id_seq | sequence | iot_owner=rwU/iot_owner    +|                   | 
+        |                     |          | iot_app=rU/iot_owner        |                   | 
+ public | nodes               | table    | iot_owner=arwdDxt/iot_owner+|                   | 
+        |                     |          | iot_app=r/iot_owner        +|                   | 
+        |                     |          | dashboard_ro=r/iot_owner    |                   | 
+ public | nodes_id_seq        | sequence | iot_owner=rwU/iot_owner    +|                   | 
+        |                     |          | iot_app=rU/iot_owner        |                   | 
+ public | readings            | table    | iot_owner=arwdDxt/iot_owner+|                   | 
+        |                     |          | iot_app=ar/iot_owner       +|                   | 
+        |                     |          | dashboard_ro=r/iot_owner    |                   | 
+ public | readings_id_seq     | sequence | iot_owner=rwU/iot_owner    +|                   | 
+        |                     |          | iot_app=rU/iot_owner        |                   | 
+ public | setpoints           | table    | iot_owner=arwdDxt/iot_owner+|                   | 
+        |                     |          | iot_app=rw/iot_owner       +|                   | 
+        |                     |          | dashboard_ro=r/iot_owner    |                   | 
+ public | setpoints_id_seq    | sequence | iot_owner=rwU/iot_owner    +|                   | 
+        |                     |          | iot_app=rU/iot_owner        |                   | 
+ public | users               | table    | iot_owner=arwdDxt/iot_owner+|                   | 
+        |                     |          | iot_app=r/iot_owner        +|                   | 
+        |                     |          | dashboard_ro=r/iot_owner    |                   | 
+ public | users_id_seq        | sequence | iot_owner=rwU/iot_owner    +|                   | 
+        |                     |          | iot_app=rU/iot_owner        |                   | 
+(10 rows)
+
+=== Test 1: DROP TABLE readings as iot_app (must FAIL) ===
+ERROR:  must be owner of table readings
+EXPECTED: DROP TABLE denied for iot_app
+=== Test 2: UPDATE users as iot_app (must FAIL) ===
+ERROR:  permission denied for table users
+EXPECTED: UPDATE users denied for iot_app
+=== Test 3: SELECT count(*) FROM readings as iot_app (must SUCCEED) ===
+ count 
+-------
+   390
+(1 row)
+
+=== Test 4: App health & bridge status under iot_app ===
+{"service":"kaltafarm-iot-dashboard","status":"ok","time":"2026-11-29T02:57:33.270975+00:00"}
+
+active
+active

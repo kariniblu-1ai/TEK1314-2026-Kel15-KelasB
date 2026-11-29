@@ -1,0 +1,41 @@
+# RT-03 Detection Log â€” Mosquitto Historical Anonymous Publish vs Auth Denied (2026-11-14)
+# Extracted: 2026-11-29T09:48:56+07:00
+# Source: /var/log/mosquitto/mosquitto.log
+1794632375: Received PUBLISH from auto-265DAB4E-F33A-59DA-510B-ABD7D6C5718F (d0, q0, r0, m0, 'kaltafarm/sensor/ppm', ... (4 bytes))
+1794632383: 	kaltafarm/sensor/# (QoS 0)
+1794632383: auto-B6DE1C21-809D-8DC5-6661-60DDCDB2C5CF 0 kaltafarm/sensor/#
+1794654267: Received PUBLISH from auto-22E7ED81-2057-48CD-B88D-00EE1B397F21 (d0, q0, r0, m0, 'kaltafarm/sensor/ppm', ... (4 bytes))
+1794654280: 	kaltafarm/sensor/# (QoS 0)
+1794654280: auto-3D73EC86-5190-13E4-2AFC-1E634B46C13F 0 kaltafarm/sensor/#
+1794654355: Received PUBLISH from auto-C3750BCB-94CB-F9C7-7747-588A2756BDDB (d0, q0, r0, m0, 'kaltafarm/sensor/ppm', ... (4 bytes))
+1794654357: Received PUBLISH from auto-5F4B3514-D64B-1D3E-C35D-19E8986DF478 (d0, q0, r0, m0, 'kaltafarm/sensor/ppm', ... (4 bytes))
+1794654367: 	kaltafarm/sensor/# (QoS 0)
+1794654367: auto-CA210D0E-01AC-D8FC-CC8F-668C2B84C860 0 kaltafarm/sensor/#
+1794654368: Received PUBLISH from auto-4DC71BC7-86FA-38F0-21D0-338523EB45AC (d0, q0, r0, m0, 'kaltafarm/sensor/ppm', ... (4 bytes))
+1794654368: Sending PUBLISH to auto-CA210D0E-01AC-D8FC-CC8F-668C2B84C860 (d0, q0, r0, m0, 'kaltafarm/sensor/ppm', ... (4 bytes))
+1794654401: 	kaltafarm/sensor/# (QoS 0)
+1794654401: auto-444205E7-3C88-9F61-0DD3-A4C7F3B3C124 0 kaltafarm/sensor/#
+1794655237: 	kaltafarm/sensor/# (QoS 0)
+1794655237: auto-BA5531FC-8416-C897-1525-4ED3BC51F0E0 0 kaltafarm/sensor/#
+1794655724: 	kaltafarm/sensor/# (QoS 0)
+1794655724: auto-B081B6B7-A759-0EA9-772F-FEA4621C24EC 0 kaltafarm/sensor/#
+1794660949: New connection from 192.168.50.10:54908 on port 1883.
+1794660949: New client connected from 192.168.50.10:54908 as auto-A7ADC4E9-F043-A52D-0280-C9C909D9FDB7 (p2, c1, k60).
+1794660999: 	kaltafarm/sensor/# (QoS 0)
+1794660999: auto-10DB601A-68AC-E6D0-5B3F-300BC7D19466 0 kaltafarm/sensor/#
+1794661571: New connection from 192.168.50.10:50880 on port 1883.
+1794661883: New connection from 192.168.50.10:56990 on port 1883.
+1794661883: New client connected from 192.168.50.10:56990 as auto-4172FA85-96F0-DDE6-6A0F-E07BBE2CA11E (p2, c1, k60).
+1794661909: 	kaltafarm/sensor/# (QoS 0)
+1794661909: auto-6DDAAE90-1EF9-482C-9B8D-F00EBFCE9C20 0 kaltafarm/sensor/#
+1794661918: New connection from 192.168.50.10:47658 on port 1883.
+1794661918: New client connected from 192.168.50.10:47658 as auto-2DB40F3E-5157-2A4A-1A21-9E1CF367C198 (p2, c1, k60).
+1794661918: Received PUBLISH from auto-2DB40F3E-5157-2A4A-1A21-9E1CF367C198 (d0, q0, r0, m0, 'kaltafarm/sensor/ppm', ... (4 bytes))
+1794661918: Sending PUBLISH to auto-6DDAAE90-1EF9-482C-9B8D-F00EBFCE9C20 (d0, q0, r0, m0, 'kaltafarm/sensor/ppm', ... (4 bytes))
+1794662192: New connection from 192.168.50.10:47440 on port 1883.
+1794662192: Client auto-A52C514B-0A66-BFC8-B424-FC1530E09232 disconnected, not authorised.
+1794723783: New connection from 192.168.50.10:40952 on port 1883.
+1794723783: Client auto-25FD0BF7-2300-B46B-2BAA-545D6E518BA7 disconnected, not authorised.
+1795916969: Client kalta-bridge-27248 disconnected, not authorised.
+1795916970: Client kalta-bridge-27248 disconnected, not authorised.
+1795916972: Client kalta-bridge-27248 disconnected, not authorised.

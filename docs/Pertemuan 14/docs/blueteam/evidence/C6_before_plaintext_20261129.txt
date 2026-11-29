@@ -1,0 +1,16 @@
+# C6 BEFORE â€” Plaintext HTTP:80 & MQTT:1883, No TLS Certificates
+# Timestamp: 2026-11-29T09:48:56+07:00
+=== TLS cert directories ===
+ls: cannot access '/etc/nginx/ssl': No such file or directory
+/etc/mosquitto/certs:
+total 12
+drwxr-xr-x 2 root root 4096 Nov 14 11:54 .
+drwxr-xr-x 5 root root 4096 Nov 14 20:13 ..
+-rw-r--r-- 1 root root  130 Apr 16  2024 README
+=== COOKIE_SECURE & MQTT_TLS in /etc/iot-dashboard.env ===
+COOKIE_SECURE=0
+MQTT_PORT=1883
+MQTT_TLS=0
+=== Listening check for 80, 443, 1883, 8883 ===
+LISTEN 0      100          0.0.0.0:1883       0.0.0.0:*    users:(("mosquitto",pid=814,fd=5))                                                   
+LISTEN 0      511                *:80               *:*    users:(("apache2",pid=810,fd=4),("apache2",pid=809,fd=4),("apache2",pid=808,fd=4))   

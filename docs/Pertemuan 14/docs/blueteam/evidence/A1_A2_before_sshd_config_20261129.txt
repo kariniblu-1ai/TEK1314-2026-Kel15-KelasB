@@ -1,0 +1,26 @@
+# A1/A2 BEFORE â€” SSH Configuration & Effective Settings
+# Timestamp: 2026-11-29T09:48:56+07:00
+=== sshd -T (key directives) ===
+port 2222
+maxauthtries 6
+permitrootlogin no
+pubkeyauthentication no
+passwordauthentication yes
+kbdinteractiveauthentication no
+x11forwarding yes
+permitemptypasswords no
+allowagentforwarding yes
+=== /etc/ssh/sshd_config (active directives) ===
+Include /etc/ssh/sshd_config.d/*.conf
+KbdInteractiveAuthentication no
+UsePAM yes
+X11Forwarding yes
+PrintMotd no
+AcceptEnv LANG LC_*
+Subsystem	sftp	/usr/lib/openssh/sftp-server
+PermitRootLogin no
+PubkeyAuthentication no
+PasswordAuthentication yes
+Port 2222
+=== /etc/ssh/sshd_config.d/50-cloud-init.conf ===
+PasswordAuthentication yes

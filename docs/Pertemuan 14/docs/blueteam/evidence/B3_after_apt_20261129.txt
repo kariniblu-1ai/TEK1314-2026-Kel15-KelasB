@@ -1,0 +1,64 @@
+# B3 AFTER - OS & Packages Patched + unattended-upgrades Verified
+# Timestamp: 2026-11-29T09:54:32+07:00
+Linux target-server 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+=== Key package versions ===
+dbus-user-session 1.14.10-4ubuntu4.1
+fail2ban 1.0.2-3ubuntu0.1
+libmosquitto1:amd64 2.0.18-1build3
+libpython3-stdlib:amd64 3.12.3-0ubuntu2.1
+libsystemd-shared:amd64 255.4-1ubuntu8.19
+libsystemd0:amd64 255.4-1ubuntu8.19
+mosquitto 2.0.18-1build3
+mosquitto-clients 2.0.18-1build3
+nginx 1.24.0-2ubuntu7.21
+nginx-common 1.24.0-2ubuntu7.21
+openssh-server 1:9.6p1-3ubuntu13.20
+postgresql 16+257build1.1
+postgresql-16 16.15-0ubuntu0.24.04.1
+postgresql-client-16 16.15-0ubuntu0.24.04.1
+postgresql-client-common 257build1.1
+postgresql-common 257build1.1
+postgresql-contrib 16+257build1.1
+python3 3.12.3-0ubuntu2.1
+python3-magic 2:0.4.27-3
+python3-minimal 3.12.3-0ubuntu2.1
+python3-packaging 24.0-1
+python3-systemd 235-1build4
+python3-venv 3.12.3-0ubuntu2.1
+systemd 255.4-1ubuntu8.19
+systemd-dev 255.4-1ubuntu8.19
+systemd-resolved 255.4-1ubuntu8.19
+ufw 0.36.2-6
+=== apt list --upgradable (should be empty) ===
+Listing...
+=== /etc/apt/apt.conf.d/20auto-upgrades ===
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+APT::Periodic::AutocleanInterval "7";
+=== unattended-upgrade --dry-run -d (summary tail) ===
+Applying pin -32768 to package_file: <apt_pkg.PackageFile object: filename:'/var/lib/apt/lists/id.archive.ubuntu.com_ubuntu_dists_noble-backports_main_binary-amd64_Packages'  a=noble-backports,c=main,v=24.04,o=Ubuntu,l=Ubuntu arch='amd64' site='id.archive.ubuntu.com' IndexType='Debian Package Index' Size=255999 ID:16>
+Applying pinning: PkgFilePin(id=15, priority=-32768)
+Applying pin -32768 to package_file: <apt_pkg.PackageFile object: filename:'/var/lib/apt/lists/id.archive.ubuntu.com_ubuntu_dists_noble-updates_multiverse_i18n_Translation-en'  a=noble-updates,c=multiverse,v=24.04,o=Ubuntu,l=Ubuntu arch='' site='id.archive.ubuntu.com' IndexType='Debian Translation Index' Size=183022 ID:15>
+Applying pinning: PkgFilePin(id=14, priority=-32768)
+Applying pin -32768 to package_file: <apt_pkg.PackageFile object: filename:'/var/lib/apt/lists/id.archive.ubuntu.com_ubuntu_dists_noble-updates_multiverse_binary-amd64_Packages'  a=noble-updates,c=multiverse,v=24.04,o=Ubuntu,l=Ubuntu arch='amd64' site='id.archive.ubuntu.com' IndexType='Debian Package Index' Size=364927 ID:14>
+Applying pinning: PkgFilePin(id=13, priority=-32768)
+Applying pin -32768 to package_file: <apt_pkg.PackageFile object: filename:'/var/lib/apt/lists/id.archive.ubuntu.com_ubuntu_dists_noble-updates_universe_i18n_Translation-en'  a=noble-updates,c=universe,v=24.04,o=Ubuntu,l=Ubuntu arch='' site='id.archive.ubuntu.com' IndexType='Debian Translation Index' Size=3755648 ID:13>
+Applying pinning: PkgFilePin(id=12, priority=-32768)
+Applying pin -32768 to package_file: <apt_pkg.PackageFile object: filename:'/var/lib/apt/lists/id.archive.ubuntu.com_ubuntu_dists_noble-updates_universe_binary-amd64_Packages'  a=noble-updates,c=universe,v=24.04,o=Ubuntu,l=Ubuntu arch='amd64' site='id.archive.ubuntu.com' IndexType='Debian Package Index' Size=10691489 ID:12>
+Applying pinning: PkgFilePin(id=11, priority=-32768)
+Applying pin -32768 to package_file: <apt_pkg.PackageFile object: filename:'/var/lib/apt/lists/id.archive.ubuntu.com_ubuntu_dists_noble-updates_restricted_i18n_Translation-en'  a=noble-updates,c=restricted,v=24.04,o=Ubuntu,l=Ubuntu arch='' site='id.archive.ubuntu.com' IndexType='Debian Translation Index' Size=8443588 ID:11>
+Applying pinning: PkgFilePin(id=10, priority=-32768)
+Applying pin -32768 to package_file: <apt_pkg.PackageFile object: filename:'/var/lib/apt/lists/id.archive.ubuntu.com_ubuntu_dists_noble-updates_restricted_binary-amd64_Packages'  a=noble-updates,c=restricted,v=24.04,o=Ubuntu,l=Ubuntu arch='amd64' site='id.archive.ubuntu.com' IndexType='Debian Package Index' Size=11542797 ID:10>
+Applying pinning: PkgFilePin(id=9, priority=-32768)
+Applying pin -32768 to package_file: <apt_pkg.PackageFile object: filename:'/var/lib/apt/lists/id.archive.ubuntu.com_ubuntu_dists_noble-updates_main_i18n_Translation-en'  a=noble-updates,c=main,v=24.04,o=Ubuntu,l=Ubuntu arch='' site='id.archive.ubuntu.com' IndexType='Debian Translation Index' Size=4793445 ID:9>
+Applying pinning: PkgFilePin(id=8, priority=-32768)
+Applying pin -32768 to package_file: <apt_pkg.PackageFile object: filename:'/var/lib/apt/lists/id.archive.ubuntu.com_ubuntu_dists_noble-updates_main_binary-amd64_Packages'  a=noble-updates,c=main,v=24.04,o=Ubuntu,l=Ubuntu arch='amd64' site='id.archive.ubuntu.com' IndexType='Debian Package Index' Size=8088212 ID:8>
+Using (^linux-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^kfreebsd-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^gnumach-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^.*-modules-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^.*-kernel-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^linux-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^kfreebsd-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^gnumach-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^.*-modules-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^.*-kernel-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$) regexp to find kernel packages
+Using (^linux-.*-6\.8\.0\-151\-generic$|^linux-.*-6\.8\.0\-151$|^kfreebsd-.*-6\.8\.0\-151\-generic$|^kfreebsd-.*-6\.8\.0\-151$|^gnumach-.*-6\.8\.0\-151\-generic$|^gnumach-.*-6\.8\.0\-151$|^.*-modules-6\.8\.0\-151\-generic$|^.*-modules-6\.8\.0\-151$|^.*-kernel-6\.8\.0\-151\-generic$|^.*-kernel-6\.8\.0\-151$|^linux-.*-6\.8\.0\-151\-generic$|^linux-.*-6\.8\.0\-151$|^kfreebsd-.*-6\.8\.0\-151\-generic$|^kfreebsd-.*-6\.8\.0\-151$|^gnumach-.*-6\.8\.0\-151\-generic$|^gnumach-.*-6\.8\.0\-151$|^.*-modules-6\.8\.0\-151\-generic$|^.*-modules-6\.8\.0\-151$|^.*-kernel-6\.8\.0\-151\-generic$|^.*-kernel-6\.8\.0\-151$) regexp to find running kernel packages
+pkgs that look like they should be upgraded: 
+Fetched 0 B in 0s (0 B/s)                                                       
+fetch.run() result: 0
+Packages blacklist due to conffile prompts: []
+No packages found that can be upgraded unattended and no pending auto-removals
+The list of kept packages can't be calculated in dry-run mode.

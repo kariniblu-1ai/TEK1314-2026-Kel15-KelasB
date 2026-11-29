@@ -1,0 +1,28 @@
+# C4 BEFORE â€” PostgreSQL Roles, Grants & Runtime DB User (iot_owner)
+# Timestamp: 2026-11-29T09:48:56+07:00
+=== Runtime DATABASE_URL user (password redacted) ===
+DATABASE_URL=postgresql+psycopg2://iot_owner:<REDACTED>@127.0.0.1:5432/iotdb
+=== PostgreSQL roles (\du) ===
+                             List of roles
+ Role name |                         Attributes                         
+-----------+------------------------------------------------------------
+ iot_app   | 
+ iot_owner | 
+ postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS
+
+=== PostgreSQL iotdb table privileges (\dp) ===
+                                     Access privileges
+ Schema |        Name         |   Type   | Access privileges | Column privileges | Policies 
+--------+---------------------+----------+-------------------+-------------------+----------
+ public | device_state        | table    |                   |                   | 
+ public | device_state_id_seq | sequence |                   |                   | 
+ public | nodes               | table    |                   |                   | 
+ public | nodes_id_seq        | sequence |                   |                   | 
+ public | readings            | table    |                   |                   | 
+ public | readings_id_seq     | sequence |                   |                   | 
+ public | setpoints           | table    |                   |                   | 
+ public | setpoints_id_seq    | sequence |                   |                   | 
+ public | users               | table    |                   |                   | 
+ public | users_id_seq        | sequence |                   |                   | 
+(10 rows)
+

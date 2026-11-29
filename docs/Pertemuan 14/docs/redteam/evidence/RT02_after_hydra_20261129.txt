@@ -1,0 +1,15 @@
+            <div class="flash flash-error">Username atau password salah.</div>
+req 1: HTTP 200
+req 2: HTTP 200
+req 3: HTTP 200
+req 4: HTTP 200
+req 5: HTTP 429
+req 6: HTTP 429
+req 7: HTTP 429
+req 8: HTTP 429
+Hydra v9.7 (c) 2023 by van Hauser/THC & David Maciejak - Please do not use in military or secret service organizations, or for illegal purposes (this is non-binding, these *** ignore laws and ethics anyway).
+
+Hydra (https://github.com/vanhauser-thc/thc-hydra) starting at 2026-11-29 03:36:54
+[DATA] max 4 tasks per 1 server, overall 4 tasks, 4 login tries (l:1/p:4), ~1 try per task
+[DATA] attacking ssh://192.168.50.20:2222/
+[ERROR] target ssh://192.168.50.20:2222/ does not support password authentication (method reply 4).

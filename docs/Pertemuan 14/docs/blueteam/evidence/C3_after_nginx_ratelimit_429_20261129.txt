@@ -1,0 +1,31 @@
+# C3 AFTER - Nginx Rate Limit on /login (5r/m, burst=3, HTTP 429)
+# Timestamp: 2026-11-29T09:57:46+07:00
+=== Nginx rate limit directives in /etc/nginx/sites-enabled/iot-dashboard ===
+5:limit_req_zone $binary_remote_addr zone=login_limit:10m rate=5r/m;
+6:limit_req_zone $binary_remote_addr zone=api_limit:10m rate=30r/s;
+47:    location = /login {
+48:        limit_req zone=login_limit burst=3 nodelay;
+49:        limit_req_status 429;
+58:        limit_req zone=api_limit burst=20 nodelay;
+59:        limit_req_status 429;
+=== Burst test: 10 rapid HTTPS requests to /login ===
+req 1: HTTP 200
+req 2: HTTP 429
+req 3: HTTP 429
+req 4: HTTP 429
+req 5: HTTP 429
+req 6: HTTP 429
+req 7: HTTP 429
+req 8: HTTP 429
+req 9: HTTP 429
+req 10: HTTP 429
+=== /var/log/nginx/iot_error.log (limiting requests) ===
+2026/11/29 09:57:46 [error] 11205#11205: *19 limiting requests, excess: 3.945 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *20 limiting requests, excess: 3.942 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *21 limiting requests, excess: 3.941 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *22 limiting requests, excess: 3.938 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *23 limiting requests, excess: 3.936 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *24 limiting requests, excess: 3.934 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *25 limiting requests, excess: 3.931 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *26 limiting requests, excess: 3.927 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *27 limiting requests, excess: 3.925 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"

@@ -1,0 +1,42 @@
+# B3 BEFORE â€” OS Version & Upgradable Packages
+# Timestamp: 2026-11-29T09:48:56+07:00
+Linux target-server 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+=== Key package versions ===
+fail2ban 1.0.2-3ubuntu0.1
+libmosquitto1:amd64 2.0.18-1build3
+libpython3-stdlib:amd64 3.12.3-0ubuntu2.1
+mosquitto 2.0.18-1build3
+mosquitto-clients 2.0.18-1build3
+nginx 1.24.0-2ubuntu7.21
+nginx-common 1.24.0-2ubuntu7.21
+openssh-server 1:9.6p1-3ubuntu13.20
+postgresql 16+257build1.1
+postgresql-16 16.15-0ubuntu0.24.04.1
+postgresql-client-16 16.15-0ubuntu0.24.04.1
+postgresql-client-common 257build1.1
+postgresql-common 257build1.1
+postgresql-contrib 16+257build1.1
+python3 3.12.3-0ubuntu2.1
+python3-magic 2:0.4.27-3
+python3-minimal 3.12.3-0ubuntu2.1
+python3-packaging 24.0-1
+python3-venv 3.12.3-0ubuntu2.1
+ufw 0.36.2-6
+=== apt list --upgradable ===
+Listing...
+distro-info/noble-updates 1.7ubuntu0.1 amd64 [upgradable from: 1.7build1]
+libnss-systemd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libpam-systemd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libsqlite3-0/noble-updates 3.45.1-1ubuntu2.11 amd64 [upgradable from: 3.45.1-1ubuntu2.8]
+libsystemd-shared/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libsystemd0/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libudev1/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+python3-distro-info/noble-updates 1.7ubuntu0.1 all [upgradable from: 1.7build1]
+snapd/noble-updates 2.78+ubuntu24.04 amd64 [upgradable from: 2.77.1+ubuntu24.04]
+systemd-dev/noble-updates 255.4-1ubuntu8.19 all [upgradable from: 255.4-1ubuntu8.18]
+systemd-resolved/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+systemd-sysv/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+systemd-timesyncd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+systemd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+udev/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]

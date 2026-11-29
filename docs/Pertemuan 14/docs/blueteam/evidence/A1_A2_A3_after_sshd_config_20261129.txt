@@ -1,0 +1,78 @@
+# A1/A2/A3 AFTER - SSH Hardened Configuration & Listening Socket
+# Timestamp: 2026-11-29T09:50:42+07:00
+=== sshd -T (key directives) ===
+port 2222
+port 2222
+maxauthtries 4
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+x11forwarding no
+permitemptypasswords no
+allowagentforwarding no
+=== /etc/ssh/sshd_config.d/00-kalta-hardening.conf ===
+# KALTA FARM Blue Team Hardening (A1, A2, A3)
+Port 2222
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+ChallengeResponseAuthentication no
+PermitEmptyPasswords no
+MaxAuthTries 4
+X11Forwarding no
+AllowAgentForwarding no
+=== /etc/ssh/sshd_config.d/50-cloud-init.conf ===
+PasswordAuthentication no
+=== ss -tulpn | grep sshd ===
+tcp   LISTEN 0      4096            0.0.0.0:2222       0.0.0.0:*    users:(("sshd",pid=794,fd=3),("systemd",pid=1,fd=93))                                
+tcp   LISTEN 0      4096               [::]:2222          [::]:*    users:(("sshd",pid=794,fd=4),("systemd",pid=1,fd=94))                                
+=== diff sshd_config backup vs hardened ===
+--- /etc/ssh/sshd_config.bak.20261129	2026-11-29 09:49:59.453975022 +0700
++++ /etc/ssh/sshd_config	2026-11-29 09:50:42.468024733 +0700
+@@ -39,9 +39,9 @@
+ # Authentication:
+ 
+ #LoginGraceTime 2m
+-#PermitRootLogin prohibit-password
++PermitRootLogin no
+ #StrictModes yes
+-#MaxAuthTries 6
++MaxAuthTries 4
+ #MaxSessions 10
+ 
+ PubkeyAuthentication yes
+@@ -63,7 +63,7 @@
+ #IgnoreRhosts yes
+ 
+ # To disable tunneled clear text passwords, change to no here!
+-#PasswordAuthentication yes
++PasswordAuthentication no
+ #PermitEmptyPasswords no
+ 
+ # Change to yes to enable challenge-response passwords (beware issues with
+@@ -96,7 +96,7 @@
+ #AllowAgentForwarding yes
+ #AllowTcpForwarding yes
+ #GatewayPorts no
+-X11Forwarding yes
++X11Forwarding no
+ #X11DisplayOffset 10
+ #X11UseLocalhost yes
+ #PermitTTY yes
+@@ -125,12 +125,12 @@
+ 
+ # Example of overriding settings on a per-user basis
+ #Match User anoncvs
+-#	X11Forwarding no
++X11Forwarding no
+ #	AllowTcpForwarding no
+ #	PermitTTY no
+ #	ForceCommand cvs server
+ 
+ PermitRootLogin no
+ PubkeyAuthentication yes
+-PasswordAuthentication yes
++PasswordAuthentication no
+ Port 2222

@@ -1,0 +1,33 @@
+# KALTA FARM — example Mosquitto ACL (least privilege)
+# Install:
+#   sudo cp replica/mosquitto/aclfile.example /etc/mosquitto/aclfile
+#   sudo chown mosquitto:mosquitto /etc/mosquitto/aclfile
+#   sudo chmod 640 /etc/mosquitto/aclfile
+#
+# Create users with:
+#   sudo mosquitto_passwd -c /etc/mosquitto/passwd kalta-bridge
+#   sudo mosquitto_passwd /etc/mosquitto/passwd kalta-device-01
+#
+# The bridge needs read/write because it consumes telemetry and publishes
+# setpoints. The device may only publish its own telemetry/status and read its
+# own setpoint/command topics.
+
+user kalta-bridge
+topic readwrite kaltafarm/+/telemetry
+topic readwrite kaltafarm/+/status
+topic readwrite kaltafarm/+/log
+topic readwrite kaltafarm/+/setpoint
+topic readwrite kaltafarm/+/command
+
+user kalta-device-01
+topic write kaltafarm/kaltafarm-01/telemetry
+topic write kaltafarm/kaltafarm-01/status
+topic write kaltafarm/kaltafarm-01/log
+topic read kaltafarm/kaltafarm-01/setpoint
+topic read kaltafarm/kaltafarm-01/command
+
+# Optional: a read-only monitoring account for demonstrations.
+user kalta-dashboard
+topic read kaltafarm/+/telemetry
+topic read kaltafarm/+/status
+topic read kaltafarm/+/setpoint

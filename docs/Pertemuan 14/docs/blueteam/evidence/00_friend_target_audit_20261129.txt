@@ -1,0 +1,324 @@
+Command exited with code 0.
+
+Command output:
+=== OS & KERNEL ===
+Linux target-server 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+=== NETWORK & NETPLAN ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             192.168.50.20/24 fe80::a00:27ff:feee:c326/64 
+enp0s8           UP             192.168.1.20/24 fe80::a00:27ff:fe56:a2c1/64 
+enp0s9           UP             10.0.4.15/24 metric 100 fd17:625c:f037:4:a00:27ff:fea4:348e/64 fe80::a00:27ff:fea4:348e/64 
+default via 10.0.4.2 dev enp0s9 proto dhcp src 10.0.4.15 metric 100 
+10.0.4.0/24 dev enp0s9 proto kernel scope link src 10.0.4.15 metric 100 
+10.0.4.2 dev enp0s9 proto dhcp scope link src 10.0.4.15 metric 100 
+192.168.1.0/24 dev enp0s8 proto kernel scope link src 192.168.1.20 
+192.168.50.0/24 dev enp0s3 proto kernel scope link src 192.168.50.20 
+192.168.100.1 via 10.0.4.2 dev enp0s9 proto dhcp src 10.0.4.15 metric 100 
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: no
+      addresses: [192.168.50.20/24]
+    enp0s8:
+      dhcp4: no
+      addresses: [192.168.1.20/24]
+    enp0s9:
+      dhcp4: yes
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: true
+=== SSHD EFFECTIVE ===
+port 2222
+maxauthtries 6
+permitrootlogin no
+pubkeyauthentication no
+passwordauthentication yes
+kbdinteractiveauthentication no
+=== SSHD_CONFIG.D ===
+total 12
+drwxr-xr-x 2 root root 4096 Oct 25 21:50 .
+drwxr-xr-x 4 root root 4096 Oct 25 21:45 ..
+-rw------- 1 root root   27 Oct 25 21:50 50-cloud-init.conf
+PasswordAuthentication yes
+=== UFW ===
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+80/tcp                     ALLOW IN    Anywhere                  
+80/tcp on enp0s8           ALLOW IN    192.168.50.0/24           
+Anywhere                   ALLOW IN    192.168.50.0/24           
+2222/tcp                   ALLOW IN    Anywhere                  
+2222                       ALLOW IN    Anywhere                  
+1883/tcp                   ALLOW IN    Anywhere                  
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+2222/tcp (v6)              ALLOW IN    Anywhere (v6)             
+2222 (v6)                  ALLOW IN    Anywhere (v6)             
+1883/tcp (v6)              ALLOW IN    Anywhere (v6)             
+
+=== FAIL2BAN ===
+active
+Status
+|- Number of jail:	1
+`- Jail list:	sshd
+Status for the jail: sshd
+|- Filter
+|  |- Currently failed:	0
+|  |- Total failed:	0
+|  `- Journal matches:	_SYSTEMD_UNIT=sshd.service + _COMM=sshd
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+   `- Banned IP list:	
+--- /etc/fail2ban/jail.local ---
+[sshd]
+enabled = true
+port = 2222
+maxretry = 3
+bantime = 600
+findtime = 300
+--- /etc/fail2ban/jail.d/defaults-debian.conf ---
+[DEFAULT]
+banaction = nftables
+banaction_allports = nftables[type=allports]
+backend = systemd
+
+[sshd]
+enabled = true
+--- /etc/fail2ban/jail.d/sshd.local ---
+[sshd]
+enabled = true
+port = 2222
+=== SS LISTENING ===
+Netid State  Recv-Q Send-Q    Local Address:Port  Peer Address:PortProcess                                                  
+udp   UNCONN 0      0            127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=3231,fd=16))              
+udp   UNCONN 0      0         127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=3231,fd=14))              
+udp   UNCONN 0      0      10.0.4.15%enp0s9:68         0.0.0.0:*    users:(("systemd-network",pid=3275,fd=28))              
+tcp   LISTEN 0      4096            0.0.0.0:2222       0.0.0.0:*    users:(("sshd",pid=16167,fd=3),("systemd",pid=1,fd=184))
+tcp   LISTEN 0      70            127.0.0.1:33060      0.0.0.0:*    users:(("mysqld",pid=15730,fd=21))                      
+tcp   LISTEN 0      151           127.0.0.1:3306       0.0.0.0:*    users:(("mysqld",pid=15730,fd=23))                      
+tcp   LISTEN 0      4096      127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=3231,fd=15))              
+tcp   LISTEN 0      100             0.0.0.0:1883       0.0.0.0:*    users:(("mosquitto",pid=3218,fd=5))                     
+tcp   LISTEN 0      4096         127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=3231,fd=17))              
+tcp   LISTEN 0      4096               [::]:2222          [::]:*    users:(("sshd",pid=16167,fd=4),("systemd",pid=1,fd=185))
+tcp   LISTEN 0      511                   *:80               *:*    users:(("apache2",pid=23270,fd=4),("apache2",pid=23269,fd=4),("apache2",pid=15104,fd=4))
+=== SERVICES ===
+ssh                    active
+apache2                active
+nginx                  inactive
+not-found
+mosquitto              active
+postgresql             inactive
+not-found
+iot-dashboard          inactive
+not-found
+kalta-mqtt-bridge      inactive
+not-found
+unattended-upgrades    active
+rsyslog                active
+avahi-daemon           inactive
+not-found
+cups                   inactive
+not-found
+rpcbind                inactive
+not-found
+=== MOSQUITTO CONFIG & PASSWD & ACL ===
+/etc/mosquitto:
+total 40
+drwxr-xr-x   5 root      root      4096 Nov 14 13:13 .
+drwxr-xr-x 115 root      root      4096 Nov 28 22:32 ..
+-rw-r--r--   1 root      root       230 Sep 18  2023 aclfile.example
+drwxr-xr-x   2 root      root      4096 Nov 14 04:54 ca_certificates
+drwxr-xr-x   2 root      root      4096 Nov 14 04:54 certs
+drwxr-xr-x   2 root      root      4096 Nov 14 13:13 conf.d
+-rw-r--r--   1 root      root       355 Apr 15  2024 mosquitto.conf
+-rw-r-----   1 mosquitto mosquitto  123 Nov 14 13:13 passwd
+-rw-r--r--   1 root      root        23 Sep 18  2023 pskfile.example
+-rw-r--r--   1 root      root       355 Sep 18  2023 pwfile.example
+
+/etc/mosquitto/conf.d:
+total 16
+drwxr-xr-x 2 root root 4096 Nov 14 13:13 .
+drwxr-xr-x 5 root root 4096 Nov 14 13:13 ..
+-rw-r--r-- 1 root root   93 Nov 14 13:13 default.conf
+-rw-r--r-- 1 root root  142 Apr 15  2024 README
+--- /etc/mosquitto/conf.d/default.conf ---
+listener 1883 0.0.0.0
+allow_anonymous false
+password_file /etc/mosquitto/passwd
+log_type all
+--- /etc/mosquitto/conf.d/README ---
+Any files placed in this directory that have a .conf ending will be loaded as
+config files by the broker. Use this to make your local config.
+--- mosquitto passwd users ---
+kaltafarm
+--- mosquitto acl ---
+# This affects access control for clients with no username.
+topic read $SYS/#
+
+# This only affects clients with username "roger".
+user roger
+topic foo/bar
+
+# This affects all clients.
+pattern write $SYS/broker/connection/%c/state
+=== OPT, WWW, HOME ===
+/home/adminlab:
+total 40
+drwxr-x--- 5 adminlab adminlab 4096 Oct 25 07:23 .
+drwxr-xr-x 3 root     root     4096 Oct 24 15:59 ..
+-rw------- 1 adminlab adminlab 3675 Oct 26 02:22 .bash_history
+-rw-r--r-- 1 adminlab adminlab  220 Mar 31  2024 .bash_logout
+-rw-r--r-- 1 adminlab adminlab 3771 Mar 31  2024 .bashrc
+drwx------ 2 adminlab adminlab 4096 Oct 24 16:12 .cache
+-rw------- 1 adminlab adminlab   20 Oct 25 07:23 .lesshst
+drwx------ 3 adminlab adminlab 4096 Oct 25 06:58 .local
+-rw-r--r-- 1 adminlab adminlab  807 Mar 31  2024 .profile
+drwx------ 2 adminlab adminlab 4096 Oct 25 22:00 .ssh
+-rw-r--r-- 1 adminlab adminlab    0 Oct 25 02:31 .sudo_as_admin_successful
+
+/opt:
+total 8
+drwxr-xr-x  2 root root 4096 Aug 27  2024 .
+drwxr-xr-x 23 root root 4096 Oct 24 15:17 ..
+
+/var/www/html:
+total 20
+drwxr-xr-x 2 root root 4096 Oct 25 14:07 .
+drwxr-xr-x 3 root root 4096 Oct 25 02:41 ..
+-rw-r--r-- 1 root root 5307 Oct 25 02:58 index.html
+-rw-r--r-- 1 root root  418 Oct 25 02:42 index.nginx-debian.html
+=== APT UPGRADABLE ===
+Listing...
+distro-info/noble-updates 1.7ubuntu0.1 amd64 [upgradable from: 1.7build1]
+libnss-systemd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libpam-systemd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libsqlite3-0/noble-updates 3.45.1-1ubuntu2.11 amd64 [upgradable from: 3.45.1-1ubuntu2.8]
+libsystemd-shared/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libsystemd0/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libudev1/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+python3-distro-info/noble-updates 1.7ubuntu0.1 all [upgradable from: 1.7build1]
+snapd/noble-updates 2.78+ubuntu24.04 amd64 [upgradable from: 2.77.1+ubuntu24.04]
+systemd-dev/noble-updates 255.4-1ubuntu8.19 all [upgradable from: 255.4-1ubuntu8.18]
+systemd-resolved/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+systemd-sysv/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+systemd-timesyncd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+systemd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+udev/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+16
+=== JOURNALD ===
+#Storage=auto
+=== RECENT AUTH & MOSQUITTO LOGS ===
+1794723783: Sending CONNACK to auto-25FD0BF7-2300-B46B-2BAA-545D6E518BA7 (0, 5)
+1794723783: Client auto-25FD0BF7-2300-B46B-2BAA-545D6E518BA7 disconnected, not authorised.
+1794725582: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
+1795900865: mosquitto version 2.0.18 starting
+1795900865: Config loaded from /etc/mosquitto/mosquitto.conf.
+1795900865: Opening ipv4 listen socket on port 1883.
+1795900865: mosquitto version 2.0.18 running
+1795902669: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
+1795904439: mosquitto version 2.0.18 terminating
+1795904439: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
+1795904441: mosquitto version 2.0.18 starting
+1795904441: Config loaded from /etc/mosquitto/mosquitto.conf.
+1795904441: Opening ipv4 listen socket on port 1883.
+1795904441: mosquitto version 2.0.18 running
+1795906242: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
+1795908043: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
+1795909844: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
+1795911645: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
+1795913446: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
+1795915247: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
+=== ADMINLAB HISTORY ===
+sudo tail -n 5 /var/log/nginx/error.log
+sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication|pubkeyauthentication'
+sudo nano /etc/ssh/sshd_config
+sudo sshd -t
+sudo systemctl reload ssh
+sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication|pubkeyauthentication'
+sudo grep -RniE '^\s*PasswordAuthentication\s+' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/
+sudo nano /etc/ssh/sshd_config.d/50-cloud-init.conf
+sudo sshd -t
+sudo systemctl reload ssh
+sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication|pubkeyauthentication'
+ip -br addr
+sudo ss -tulpn
+sudo ufw status verbose
+sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication|pubkeyauthentication|port'
+ls -la ~/.ssh
+nano ~/.ssh/authorized_keys
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+sudo nano /etc/ssh/sshd_config
+sudo sshd -t
+sudo systemctl reload ssh
+sudo grep -E "^\s*PermitRootLogin" /etc/ssh/sshd_config
+sudo fail2ban-client status sshd
+sudo systemctl list-units --type=service --state=running
+sudo tail -20 /var/log/auth.log
+sudo sshd -T | grep permitrootlogin
+sudo fail2ban-client get sshd maxretry
+sudo fail2ban-client get sshd bantime
+sudo fail2ban-client status sshd
+sudo journalctl -u fail2ban -n 50 --no-pager
+sudo fail2ban-client status sshd
+sudo fail2ban-client get sshd findtime
+sudo fail2ban-client get sshd maxretry
+sudo journalctl -u ssh -n 30 --no-pager
+ip neigh
+ip -br addr
+sudo fail2ban-client status sshd
+sudo fail2ban-client get sshd journalmatch
+sudo systemctl is-active fail2ban
+sudo ufw status numbered
+sudo mysql -e "SHOW GRANTS FOR 'app_user'@'localhost';"
+sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication|pubkeyauthentication|maxauthtries|logingracetime|allowusers'
+sudo ufw status numbered
+sudo ufw status verbose
+sudo ss -lntup
+sudo ufw status numbered
+sudo sshd -T | grep -i passwordauthentication
+sudo systemctl list-units --type=service --state=running
+sudo systemctl stop ModemManager
+sudo systemctl disable ModemManager
+sudo systemctl stop fwupd
+sudo systemctl disable fwupd
+sudo systemctl list-units --type=service --state=running
+exit
+ip a
+ip -4 addr
+exit
+ssh -p 2222 adminlab@192.168.50.20
+exit
+ip a
+exit
+sudo fail2ban-client get sshd actions
+sudo fail2ban-client status sshd
+sudo nft list ruleset
+sudo nano /etc/fail2ban/jail.d/sshd.local
+sudo systemctl restart fail2ban
+sudo fail2ban-client
+sudo fail2ban-client status sshd
+sudo nft list table inet f2b-table
+sudo fail2ban-client status sshd
+ip -4 addr
+sudo ss -tlnp | grep ssh
+sudo fail2ban-client status sshd
+sudo systemctl status ssh
+sudo ss -tulnp | grep ssh
+sudo fail2ban-client status
+sudo fail2ban-client status sshd
+sudo fail2ban-client status
+sudo fail2ban-client status sshd
+
+STDERR: [sudo] password for adminlab: 

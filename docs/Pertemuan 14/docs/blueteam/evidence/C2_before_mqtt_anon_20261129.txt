@@ -1,0 +1,34 @@
+# C2 BEFORE â€” Mosquitto Baseline Anonymous Access (No Auth, No ACL)
+# Timestamp: 2026-11-29T09:48:56+07:00
+=== /etc/mosquitto/conf.d/kalta.conf ===
+# KALTA FARM — BASELINE MQTT CONFIG (intentionally weak)
+# Use this for the "before hardening" baseline only.
+# It allows anonymous clients and plaintext MQTT on port 1883.
+#
+# Install:
+#   sudo cp replica/mosquitto/kalta-baseline.conf /etc/mosquitto/conf.d/kalta.conf
+#   sudo systemctl restart mosquitto
+#
+# After baseline evidence, move to kalta-auth.conf (C2), then
+# kalta-hardened.conf (C6/TLS).
+
+listener 1883 0.0.0.0
+allow_anonymous true
+
+persistence false
+connection_messages true
+log_dest stdout
+log_type all
+
+# No password_file, no acl_file: every client can subscribe/publish anywhere.
+=== /etc/mosquitto/aclfile ===
+ls: cannot access '/etc/mosquitto/aclfile': No such file or directory
+=== Test anonymous mosquitto_pub (spoofed telemetry without credentials) ===
+Client null sending CONNECT
+Client null received CONNACK (0)
+Client null sending PUBLISH (d0, q0, r0, m1, 'kaltafarm/kaltafarm-01/telemetry', ... (93 bytes))
+Client null sending DISCONNECT
+EXIT_CODE=0
+=== Test anonymous mosquitto_sub (receive retained setpoint without credentials) ===
+kaltafarm/kaltafarm-01/setpoint {"device_id": "kaltafarm-01", "ph_target": 6.5, "ppm_target": 700.0, "ts": "2026-11-29T02:22:03.488722+00:00"}
+EXIT_CODE=0

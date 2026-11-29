@@ -1,0 +1,52 @@
+# B4 AFTER - Default Credentials Rotated & Rejected
+# Timestamp: 2026-11-29T09:54:44+07:00
+=== Test 1: Old default admin/admin123 (must FAIL - HTTP 200/401, no /dashboard redirect) ===
+HTTP/1.1 200 OK
+            <div class="flash flash-error">Username atau password salah.</div>
+
+=== Test 2: Old default petani/petani123 (must FAIL) ===
+HTTP/1.1 200 OK
+            <div class="flash flash-error">Username atau password salah.</div>
+
+=== Test 3: New rotated admin password (must SUCCEED - HTTP 302 -> /dashboard) ===
+HTTP/1.1 302 FOUND
+Location: /dashboard
+
+=== Test 4: Old DEVICE_API_KEY (must FAIL - HTTP 401) ===
+HTTP/1.1 401 UNAUTHORIZED
+Server: gunicorn
+Date: Sun, 29 Nov 2026 02:54:45 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 62
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+Cache-Control: no-store
+
+{"error":"unauthorized","message":"valid X-API-Key required"}
+
+=== Test 5: New rotated DEVICE_API_KEY (must SUCCEED - HTTP 201) ===
+HTTP/1.1 201 CREATED
+Server: gunicorn
+Date: Sun, 29 Nov 2026 02:54:45 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 124
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+Cache-Control: no-store
+
+{"created_at":"2026-11-29T09:54:45.100179+07:00","metric":"ppm","node":"node-ppm","status":"ok","unit":"ppm","value":690.0}
+
+=== PostgreSQL pg_hba.conf auth methods (scram-sha-256/peer, no trust) ===
+local   all             postgres                                peer
+local   all             all                                     peer
+host    all             all             127.0.0.1/32            scram-sha-256
+host    all             all             ::1/128                 scram-sha-256
+local   replication     all                                     peer
+host    replication     all             127.0.0.1/32            scram-sha-256
+host    replication     all             ::1/128                 scram-sha-256

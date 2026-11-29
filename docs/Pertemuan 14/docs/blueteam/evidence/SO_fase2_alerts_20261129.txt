@@ -1,0 +1,27 @@
+=== SO-STATUS ===
+Status: securityonion
+  * sguil server[  OK  ]
+Status: seconion-import
+  * pcap_agent (sguil)[  OK  ]
+  * snort_agent-1 (sguil)[  OK  ]
+  * barnyard2-1 (spooler, unified2 format)[  OK  ]
+Status: Elastic stack
+  * so-elasticsearch[  OK  ]
+  * so-logstash[  OK  ]
+  * so-kibana[  OK  ]
+  * so-freqserver[  OK  ]
+
+
+=== ES 2026 INDICES ===
+health status index                      uuid                   pri rep docs.count docs.deleted store.size pri.store.size
+green  open   logstash-import-2026.11.15 fF3IKEQZTWOcjrezrEW6iA   1   0        377            0    647.7kb        647.7kb
+
+=== ES 2026.11.15 ALERTS SUMMARY ===
+Total indexed docs: 377
+By event_type: {'bro_conn': 133, 'bro_dhcp': 6, 'bro_files': 40, 'snort': 102, 'bro_weird': 18, 'bro_http': 58, 'bro_ssh': 20}
+
+Top Snort Alerts (capture_fase2.pcap):
+  [ 50x] 192.168.50.10 -> 192.168.50.20:80 | ET SCAN Possible Nmap User-Agent Observed
+  [ 50x] 192.168.50.10 -> 192.168.50.20:80 | ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)
+  [  1x] 192.168.50.10 -> 192.168.50.20:36205 | ET SCAN NMAP OS Detection Probe
+  [  1x] 192.168.50.10 -> 192.168.50.20:31682 | ET SCAN NMAP OS Detection Probe

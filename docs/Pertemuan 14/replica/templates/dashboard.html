@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — KALTA FARM{% endblock %}
+{% block head %}
+<meta http-equiv="refresh" content="30">
+{% endblock %}
+{% block content %}
+{% set pump = device_state.pump_status if device_state else 'unknown' %}
+{% set pump_class = 'critical' if pump == 'error' else ('normal' if pump == 'idle' else ('warning' if pump.startswith('dosing') else 'unknown')) %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">KALTA FARM · nutrisi AB Mix · data dummy</p>
+    <h1>Dashboard Monitoring</h1>
+    <p class="muted">1 ESP32-S3 · 4 metrik sensor logis (PPM/TDS, suhu, pH, level) · refresh otomatis 30 detik</p>
+  </div>
+  <div class="head-meta">
+    <span class="pill pill-live">● live</span>
+    <span class="badge badge-{{ pump_class }}">Pompa: {{ pump }}</span>
+    <span class="muted">{{ now.strftime('%d %b %Y · %H:%M UTC') }}</span>
+  </div>
+</section>
+
+<section class="cards">
+  {% for node in nodes %}
+    {% set value = latest[node.code] %}
+    {% set state = status[node.code] %}
+    <article class="card card-{{ node.metric }}">
+      <div class="card-top">
+        <div>
+          <p class="card-label">{{ node.name }}</p>
+          <p class="card-location">{{ node.location }} · <code>{{ node.code }}</code></p>
+        </div>
+        <span class="metric-icon">{{ metric_icons[node.metric] }}</span>
+      </div>
+
+      <div class="value-row">
+        {% if value is not none %}
+          <span class="value">{{ "%.2f"|format(value) }}</span>
+          <span class="unit">{{ node.unit }}</span>
+        {% else %}
+          <span class="value">—</span>
+        {% endif %}
+      </div>
+
+      <div class="spark">
+        {% if series[node.code].points %}
+          <svg viewBox="0 0 260 56" role="img" aria-label="Grafik {{ node.name }}">
+            <polyline points="{{ series[node.code].points }}"
+                      fill="none"
+                      stroke="{{ metric_colors[node.metric] }}"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+          </svg>
+        {% else %}
+          <p class="muted small">Belum ada data.</p>
+        {% endif %}
+      </div>
+
+      <div class="card-foot">
+        <span class="badge badge-{{ state }}">
+          {% if state == 'normal' %}Normal
+          {% elif state == 'warning' %}Waspada
+          {% elif state == 'critical' %}Kritis
+          {% else %}Tanpa data{% endif %}
+        </span>
+        <span class="muted small">48 pembacaan terakhir</span>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Setpoint Nutrisi</h2>
+      <p class="muted small">Target operasional yang dikirim ke device melalui topik MQTT <code>kaltafarm/kaltafarm-01/setpoint</code>.</p>
+    </div>
+    <span class="badge badge-{{ 'normal' if session.get('role') == 'owner' else 'unknown' }}">
+      {{ 'owner · dapat mengubah' if session.get('role') == 'owner' else 'petani · read-only' }}
+    </span>
+  </div>
+
+  <div class="setpoint-grid">
+    {% for name, label in setpoint_labels.items() %}
+      <div class="setpoint-card">
+        <span class="muted small">{{ label }}</span>
+        <strong class="setpoint-value">
+          {% if setpoint_values[name] is not none %}
+            {{ "%.2f"|format(setpoint_values[name]) }}
+          {% else %}—{% endif %}
+        </strong>
+        <span class="muted small">
+          {% if setpoints.get(name) %}
+            diubah {{ setpoints[name].updated_by }} · {{ setpoints[name].updated_at.strftime('%d %b %H:%M UTC') }}
+          {% else %}belum diset{% endif %}
+        </span>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if session.get('role') == 'owner' %}
+    <form method="post" action="{{ url_for('update_setpoints_form') }}" class="setpoint-form">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      {% for name, label in setpoint_labels.items() %}
+        <label>
+          <span>{{ label }}</span>
+          <input type="number" step="0.01"
+                 min="{{ setpoint_ranges[name][0] }}" max="{{ setpoint_ranges[name][1] }}"
+                 name="{{ name }}" value="{{ setpoint_values[name] if setpoint_values[name] is not none else '' }}" required>
+        </label>
+      {% endfor %}
+      <button type="submit" class="button">Simpan setpoint</button>
+    </form>
+  {% else %}
+    <p class="muted small readonly-note">Role petani hanya dapat memantau. Perubahan setpoint memerlukan role owner.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Pembacaan terbaru</h2>
+      <p class="muted small">Data sintetis untuk latihan SOC — bukan data Mitra.</p>
+    </div>
+    <a class="button button-ghost" href="{{ url_for('dashboard') }}">Refresh</a>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Waktu (UTC)</th>
+          <th>Node</th>
+          <th>Metrik</th>
+          <th class="num">Nilai</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for reading, node in recent %}
+          <tr>
+            <td class="mono">{{ reading.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td>{{ node.name }} <span class="muted mono">{{ node.code }}</span></td>
+            <td>{{ metric_labels[node.metric] }}</td>
+            <td class="num mono">{{ "%.2f"|format(reading.value) }} {{ node.unit }}</td>
+            <td><span class="badge badge-{{ reading_status(node.metric, reading.value) }}">{{ reading_status(node.metric, reading.value) }}</span></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="muted">Belum ada pembacaan. Jalankan <code>mqtt_simulator.py</code>.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel note-panel">
+  <h2>Catatan lab</h2>
+  <div class="note-grid">
+    <div>
+      <h3>Jalur data utama (MQTT)</h3>
+      <p class="mono small">mqtt_simulator.py → Mosquitto :1883<br>→ mqtt_bridge.py → PostgreSQL → dashboard<br>Topic: <code>kaltafarm/kaltafarm-01/telemetry</code></p>
+    </div>
+    <div>
+      <h3>Hardening berikutnya</h3>
+      <p class="small">Matikan MQTT anonim, pasang ACL per device, ganti <code>admin123</code>/<code>petani123</code>, aktifkan HTTPS, dan batasi <code>/login</code>. Lihat <code>docs/blueteam/hardening_checklist.md</code>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

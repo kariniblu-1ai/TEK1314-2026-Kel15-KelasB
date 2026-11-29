@@ -1,0 +1,46 @@
+# B2 BEFORE â€” Listening Sockets & Active Services (Apache2 blocking Nginx, MySQL active)
+# Timestamp: 2026-11-29T09:48:56+07:00
+=== ss -tulpn ===
+Netid State  Recv-Q Send-Q    Local Address:Port  Peer Address:PortProcess                                                                               
+udp   UNCONN 0      0            127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=542,fd=16))                                            
+udp   UNCONN 0      0         127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=542,fd=14))                                            
+udp   UNCONN 0      0      10.0.4.15%enp0s9:68         0.0.0.0:*    users:(("systemd-network",pid=527,fd=25))                                            
+tcp   LISTEN 0      151           127.0.0.1:3306       0.0.0.0:*    users:(("mysqld",pid=908,fd=33))                                                     
+tcp   LISTEN 0      70            127.0.0.1:33060      0.0.0.0:*    users:(("mysqld",pid=908,fd=31))                                                     
+tcp   LISTEN 0      200           127.0.0.1:5432       0.0.0.0:*    users:(("postgres",pid=772,fd=6))                                                    
+tcp   LISTEN 0      4096            0.0.0.0:2222       0.0.0.0:*    users:(("sshd",pid=794,fd=3),("systemd",pid=1,fd=93))                                
+tcp   LISTEN 0      100             0.0.0.0:1883       0.0.0.0:*    users:(("mosquitto",pid=814,fd=5))                                                   
+tcp   LISTEN 0      4096      127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=542,fd=15))                                            
+tcp   LISTEN 0      2048          127.0.0.1:8080       0.0.0.0:*    users:(("gunicorn",pid=959,fd=5),("gunicorn",pid=958,fd=5),("gunicorn",pid=945,fd=5))
+tcp   LISTEN 0      4096         127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=542,fd=17))                                            
+tcp   LISTEN 0      511                   *:80               *:*    users:(("apache2",pid=810,fd=4),("apache2",pid=809,fd=4),("apache2",pid=808,fd=4))   
+tcp   LISTEN 0      4096               [::]:2222          [::]:*    users:(("sshd",pid=794,fd=4),("systemd",pid=1,fd=94))                                
+=== apache2 / nginx / mysql status ===
+apache2                active=active     enabled=enabled
+nginx                  active=failed     enabled=enabled
+mysql                  active=active     enabled=enabled
+postgresql             active=active     enabled=enabled
+mosquitto              active=active     enabled=enabled
+iot-dashboard          active=active     enabled=enabled
+kalta-mqtt-bridge      active=active     enabled=enabled
+ModemManager           active=inactive   enabled=disabled
+fwupd                  active=inactive   enabled=static
+=== nginx failure reason ===
+× nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Sun 2026-11-29 09:21:38 WIB; 27min ago
+       Docs: man:nginx(8)
+    Process: 727 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+    Process: 785 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=1/FAILURE)
+        CPU: 218ms
+
+Nov 29 09:21:36 target-server nginx[785]: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)
+Nov 29 09:21:36 target-server nginx[785]: nginx: [emerg] bind() to [::]:80 failed (98: Address already in use)
+Nov 29 09:21:36 target-server nginx[785]: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)
+Nov 29 09:21:36 target-server nginx[785]: nginx: [emerg] bind() to [::]:80 failed (98: Address already in use)
+Nov 29 09:21:37 target-server nginx[785]: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)
+Nov 29 09:21:37 target-server nginx[785]: nginx: [emerg] bind() to [::]:80 failed (98: Address already in use)
+Nov 29 09:21:37 target-server nginx[785]: nginx: [emerg] still could not bind()
+Nov 29 09:21:38 target-server systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE
+Nov 29 09:21:38 target-server systemd[1]: nginx.service: Failed with result 'exit-code'.
+Nov 29 09:21:38 target-server systemd[1]: Failed to start nginx.service - A high performance web server and a reverse proxy server.

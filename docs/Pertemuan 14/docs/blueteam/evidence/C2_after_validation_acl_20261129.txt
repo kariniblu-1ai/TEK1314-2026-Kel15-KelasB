@@ -1,0 +1,155 @@
+# C2 AFTER - Input Validation, Role Authorization & MQTT Auth + Per-Device ACL
+# Timestamp: 2026-11-29T09:57:42+07:00
+=== /etc/mosquitto/conf.d/kalta.conf ===
+# KALTA FARM — HARDENED MQTT CONFIG (C2 + C6)
+per_listener_settings true
+
+listener 1883 127.0.0.1
+allow_anonymous false
+password_file /etc/mosquitto/passwd
+acl_file /etc/mosquitto/aclfile
+
+listener 8883 0.0.0.0
+allow_anonymous false
+password_file /etc/mosquitto/passwd
+acl_file /etc/mosquitto/aclfile
+cafile /etc/mosquitto/certs/ca.crt
+certfile /etc/mosquitto/certs/server.crt
+keyfile /etc/mosquitto/certs/server.key
+tls_version tlsv1.2
+
+persistence false
+connection_messages true
+log_timestamp_format %Y-%m-%dT%H:%M:%S
+log_dest stdout
+log_type all
+=== /etc/mosquitto/aclfile ===
+# KALTA FARM — Least-privilege Mosquitto ACL (C2)
+user kalta-bridge
+topic readwrite kaltafarm/+/telemetry
+topic readwrite kaltafarm/+/status
+topic readwrite kaltafarm/+/log
+topic readwrite kaltafarm/+/setpoint
+topic readwrite kaltafarm/+/command
+
+user kalta-device-01
+topic write kaltafarm/kaltafarm-01/telemetry
+topic write kaltafarm/kaltafarm-01/status
+topic write kaltafarm/kaltafarm-01/log
+topic read kaltafarm/kaltafarm-01/setpoint
+topic read kaltafarm/kaltafarm-01/command
+
+user kalta-dashboard
+topic read kaltafarm/+/telemetry
+topic read kaltafarm/+/status
+topic read kaltafarm/+/setpoint
+=== Mosquitto passwd users (names only) ===
+kalta-bridge
+kalta-device-01
+kalta-dashboard
+
+=== Test 1: Anonymous MQTT publish on 127.0.0.1:1883 (must FAIL: not authorised) ===
+Connection error: Connection Refused: not authorised.
+Error: The connection was refused.
+EXIT_CODE=5
+=== Test 2: Anonymous MQTT subscribe on 192.168.50.20:8883 TLS (must FAIL: not authorised) ===
+Connection error: Connection Refused: not authorised.
+EXIT_CODE=5
+=== Test 3: Authenticated kalta-device-01 publish OWN topic over 8883 TLS (must SUCCEED) ===
+Client null sending CONNECT
+Client null received CONNACK (0)
+Client null sending PUBLISH (d0, q0, r0, m1, 'kaltafarm/kaltafarm-01/telemetry', ... (93 bytes))
+Client null sending DISCONNECT
+EXIT_CODE=0
+=== Test 4: Authenticated kalta-device-01 publish OTHER device topic kaltafarm/kaltafarm-02/telemetry (must be DENIED by ACL) ===
+Client null sending CONNECT
+Client null received CONNACK (0)
+Client null sending PUBLISH (d0, q1, r0, m1, 'kaltafarm/kaltafarm-02/telemetry', ... (11 bytes))
+Client null received PUBACK (Mid: 1, RC:0)
+Client null sending DISCONNECT
+=== Test 5: Authenticated kalta-device-01 publish OUT-OF-RANGE spoofed values (must be REJECTED by bridge) ===
+--- Mosquitto log confirming auth reject & ACL Denied PUBLISH ---
+2026-11-29T09:57:42: Client auto-9A270DA4-B9EB-A15D-19E1-0C3C7E05B2EA disconnected, not authorised.
+2026-11-29T09:57:43: Client auto-2789F806-5A37-9309-F780-8EC39690CD57 disconnected, not authorised.
+2026-11-29T09:57:43: New client connected from 192.168.50.20:38060 as auto-E1285BAA-28C9-B1A3-3D66-559AC0CBFC83 (p2, c1, k60, u'kalta-device-01').
+2026-11-29T09:57:43: New client connected from 192.168.50.20:38072 as auto-06F99B2D-5097-DE38-F122-C657EC7F6939 (p2, c1, k60, u'kalta-device-01').
+2026-11-29T09:57:43: Denied PUBLISH from auto-06F99B2D-5097-DE38-F122-C657EC7F6939 (d0, q1, r0, m1, 'kaltafarm/kaltafarm-02/telemetry', ... (11 bytes))
+2026-11-29T09:57:43: New client connected from 192.168.50.20:38086 as auto-D8BEB242-70E0-018D-5E22-52B8E8212453 (p2, c1, k60, u'kalta-device-01').
+--- kalta-mqtt-bridge journal confirming valid ingest + out-of-range rejection ---
+Nov 29 09:57:32 target-server python[11145]: 2026-11-29 09:57:32,752 INFO kalta-bridge: subscribed to kaltafarm/+/telemetry
+Nov 29 09:57:37 target-server python[11145]: 2026-11-29 09:57:37,675 WARNING kalta-bridge: disconnected from MQTT broker: Unspecified error
+Nov 29 09:57:38 target-server python[11145]: 2026-11-29 09:57:38,678 ERROR kalta-bridge: MQTT connection refused: Not authorized
+Nov 29 09:57:38 target-server python[11145]: 2026-11-29 09:57:38,678 WARNING kalta-bridge: disconnected from MQTT broker: Unspecified error
+Nov 29 09:57:38 target-server python[11145]: 2026-11-29 09:57:38,882 INFO kalta-bridge: signal 15 received; stopping
+Nov 29 09:57:38 target-server systemd[1]: Stopping kalta-mqtt-bridge.service - KALTA FARM MQTT to database bridge...
+Nov 29 09:57:39 target-server python[11145]: 2026-11-29 09:57:39,678 INFO kalta-bridge: bridge stopped
+Nov 29 09:57:39 target-server systemd[1]: kalta-mqtt-bridge.service: Deactivated successfully.
+Nov 29 09:57:39 target-server systemd[1]: Stopped kalta-mqtt-bridge.service - KALTA FARM MQTT to database bridge.
+Nov 29 09:57:39 target-server systemd[1]: kalta-mqtt-bridge.service: Consumed 1.195s CPU time.
+Nov 29 09:57:39 target-server systemd[1]: Started kalta-mqtt-bridge.service - KALTA FARM MQTT to database bridge.
+Nov 29 09:57:40 target-server python[11256]: 2026-11-29 09:57:40,891 INFO kalta-bridge: connected to MQTT broker 127.0.0.1:1883
+Nov 29 09:57:40 target-server python[11256]: 2026-11-29 09:57:40,891 INFO kalta-bridge: subscribed to kaltafarm/+/telemetry
+Nov 29 09:57:43 target-server python[11256]: 2026-11-29 09:57:43,265 INFO kalta-bridge: telemetry device=kaltafarm-01 topic=kaltafarm/kaltafarm-01/telemetry inserted=4 state_changed=True rejected=-
+Nov 29 09:57:43 target-server python[11256]: 2026-11-29 09:57:43,291 INFO kalta-bridge: telemetry device=kaltafarm-01 topic=kaltafarm/kaltafarm-01/telemetry inserted=0 state_changed=False rejected=ppm=9999_out_of_range,suhu=99_out_of_range,ph=99_out_of_range,level=999_out_of_range,pump_status=invalid
+
+=== Test 6: SQLi on HTTPS /login (must FAIL) ===
+HTTP/2 200 
+            <div class="flash flash-error">Username atau password salah.</div>
+
+=== Test 7: XSS on HTTPS /login (must be escaped / not reflected) ===
+SAFE: XSS payload escaped/not reflected
+
+=== Test 8: HTTP API /api/v1/telemetry without API key (must be 401) & out-of-range with key (must be 422) ===
+HTTP/2 401 
+server: nginx
+date: Sun, 29 Nov 2026 02:57:45 GMT
+content-type: application/json
+content-length: 62
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+cache-control: no-store
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+
+{"error":"unauthorized","message":"valid X-API-Key required"}
+
+HTTP/2 422 
+server: nginx
+date: Sun, 29 Nov 2026 02:57:45 GMT
+content-type: application/json
+content-length: 54
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+cache-control: no-store
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+
+{"error":"value_out_of_range","max":60.0,"min":-10.0}
+
+=== Test 9: Role check — petani attempting POST /api/v1/setpoints (must be 403) ===
+HTTP/2 403 
+server: nginx
+date: Sun, 29 Nov 2026 02:57:45 GMT
+content-type: application/json
+content-length: 54
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+cache-control: no-store
+vary: Cookie
+set-cookie: session=<REDACTED_SESSION_COOKIE>; Expires=Sun, 29 Nov 2026 10:57:45 GMT; Secure; HttpOnly; Path=/; SameSite=Lax
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+
+{"error":"forbidden","message":"owner role required"}

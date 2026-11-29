@@ -1,0 +1,8 @@
+# C1 AFTER Verification - Repo .gitignore & Hardcoded Secret Scan
+# Timestamp: 2026-11-29T09:54:35+07:00
+=== git check-ignore -v replica/.env ===
+.gitignore:2:.env	replica/.env
+=== Select-String hardcoded credential literals in replica/*.py ===
+mqtt_simulator.py:20: MQTT_USERNAME=kalta-device-01 MQTT_PASSWORD='...' \
+=== git ls-files .env check ===
+CLEAN: no live .env files tracked by git (only *.example)

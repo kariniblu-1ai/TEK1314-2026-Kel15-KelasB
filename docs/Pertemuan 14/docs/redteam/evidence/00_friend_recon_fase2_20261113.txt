@@ -1,0 +1,27 @@
+# Nmap 7.99 scan initiated Fri Nov 13 08:15:34 2026 as: /usr/lib/nmap/nmap --privileged -sV -sC -A -T4 -p 2222,80 -oN recon_fase2_20261113.txt 192.168.50.20
+Nmap scan report for 192.168.50.20
+Host is up (0.0015s latency).
+
+PORT     STATE SERVICE VERSION
+80/tcp   open  http    Apache httpd 2.4.58 ((Ubuntu))
+|_http-server-header: Apache/2.4.58 (Ubuntu)
+|_http-title: Smart Auto Dosing | SOC Lab
+2222/tcp open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 f3:9f:08:0f:b7:e3:d9:26:56:ac:00:10:ed:a4:81:ec (ECDSA)
+|_  256 ef:80:21:31:39:56:8a:c7:73:93:39:98:5c:41:d8:1e (ED25519)
+MAC Address: 08:00:27:E8:04:69 (Oracle VirtualBox virtual NIC)
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose|router
+Running: Linux 4.X|5.X, MikroTik RouterOS 7.X
+OS CPE: cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5 cpe:/o:mikrotik:routeros:7 cpe:/o:linux:linux_kernel:5.6.3
+OS details: Linux 4.15 - 5.19, Linux 5.0 - 5.14, OpenWrt 21.02 (Linux 5.4), MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)
+Network Distance: 1 hop
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+TRACEROUTE
+HOP RTT     ADDRESS
+1   1.49 ms 192.168.50.20
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Nov 13 08:15:43 2026 -- 1 IP address (1 host up) scanned in 8.62 seconds

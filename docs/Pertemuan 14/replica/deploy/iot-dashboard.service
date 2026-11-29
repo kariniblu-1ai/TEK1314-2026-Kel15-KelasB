@@ -1,0 +1,30 @@
+[Unit]
+Description=KALTA FARM IoT Dashboard (Flask + Gunicorn)
+Documentation=file:///opt/iot-dashboard/README.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=iotapp
+Group=iotapp
+WorkingDirectory=/opt/iot-dashboard
+EnvironmentFile=/etc/iot-dashboard.env
+ExecStart=/opt/iot-dashboard/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8080 --access-logfile - --error-logfile - app:app
+Restart=on-failure
+RestartSec=3
+
+# Sandbox ringan — bisa diperketat lagi setelah aplikasi stabil.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/opt/iot-dashboard/instance
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

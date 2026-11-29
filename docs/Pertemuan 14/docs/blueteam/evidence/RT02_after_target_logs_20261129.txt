@@ -1,0 +1,37 @@
+﻿---FAIL2BAN---
+Status for the jail: sshd
+|- Filter
+|  |- Currently failed:	1
+|  |- Total failed:	1
+|  `- Journal matches:	_SYSTEMD_UNIT=ssh.service + _COMM=sshd
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+   `- Banned IP list:	
+---NGINX_429_ERROR---
+2026/11/29 09:57:46 [error] 11205#11205: *22 limiting requests, excess: 3.938 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *23 limiting requests, excess: 3.936 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *24 limiting requests, excess: 3.934 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *25 limiting requests, excess: 3.931 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *26 limiting requests, excess: 3.927 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 09:57:46 [error] 11205#11205: *27 limiting requests, excess: 3.925 by zone "login_limit", client: 127.0.0.1, server: _, request: "GET /login HTTP/2.0", host: "127.0.0.1"
+2026/11/29 15:36:34 [error] 825#825: *55 limiting requests, excess: 3.985 by zone "login_limit", client: 192.168.50.10, server: _, request: "GET /login HTTP/2.0", host: "192.168.50.20"
+2026/11/29 15:36:34 [error] 825#825: *56 limiting requests, excess: 3.982 by zone "login_limit", client: 192.168.50.10, server: _, request: "GET /login HTTP/2.0", host: "192.168.50.20"
+2026/11/29 15:36:34 [error] 825#825: *57 limiting requests, excess: 3.975 by zone "login_limit", client: 192.168.50.10, server: _, request: "GET /login HTTP/2.0", host: "192.168.50.20"
+2026/11/29 15:36:34 [error] 825#825: *58 limiting requests, excess: 3.972 by zone "login_limit", client: 192.168.50.10, server: _, request: "GET /login HTTP/2.0", host: "192.168.50.20"
+---SSH_JOURNAL---
+Nov 29 14:52:20 target-server sshd[1714]: Accepted publickey for adminlab from 10.0.4.2 port 52344 ssh2: ED25519 SHA256:kROccE6YDceogXO3FrJxdomZeasF5a/nyivZeVvrYZ4
+Nov 29 14:52:20 target-server sshd[1714]: pam_unix(sshd:session): session opened for user adminlab(uid=1000) by adminlab(uid=0)
+Nov 29 14:54:08 target-server sshd[1801]: Accepted publickey for adminlab from 10.0.4.2 port 52354 ssh2: ED25519 SHA256:kROccE6YDceogXO3FrJxdomZeasF5a/nyivZeVvrYZ4
+Nov 29 14:54:08 target-server sshd[1801]: pam_unix(sshd:session): session opened for user adminlab(uid=1000) by adminlab(uid=0)
+Nov 29 15:00:41 target-server sshd[1908]: Connection closed by 192.168.50.10 port 54992
+Nov 29 15:03:37 target-server sshd[1915]: Accepted publickey for adminlab from 10.0.4.2 port 52423 ssh2: ED25519 SHA256:kROccE6YDceogXO3FrJxdomZeasF5a/nyivZeVvrYZ4
+Nov 29 15:03:38 target-server sshd[1915]: pam_unix(sshd:session): session opened for user adminlab(uid=1000) by adminlab(uid=0)
+Nov 29 15:34:05 target-server sshd[2099]: Accepted publickey for adminlab from 10.0.4.2 port 52583 ssh2: ED25519 SHA256:kROccE6YDceogXO3FrJxdomZeasF5a/nyivZeVvrYZ4
+Nov 29 15:34:05 target-server sshd[2099]: pam_unix(sshd:session): session opened for user adminlab(uid=1000) by adminlab(uid=0)
+Nov 29 15:34:42 target-server sshd[2182]: Accepted publickey for adminlab from 10.0.4.2 port 52586 ssh2: ED25519 SHA256:kROccE6YDceogXO3FrJxdomZeasF5a/nyivZeVvrYZ4
+Nov 29 15:34:42 target-server sshd[2182]: pam_unix(sshd:session): session opened for user adminlab(uid=1000) by adminlab(uid=0)
+Nov 29 15:36:56 target-server sshd[2278]: Received disconnect from 192.168.50.10 port 33266:11: Bye Bye [preauth]
+Nov 29 15:36:56 target-server sshd[2278]: Disconnected from authenticating user adminlab 192.168.50.10 port 33266 [preauth]
+Nov 29 15:37:48 target-server sshd[2282]: Accepted publickey for adminlab from 10.0.4.2 port 52604 ssh2: ED25519 SHA256:kROccE6YDceogXO3FrJxdomZeasF5a/nyivZeVvrYZ4
+Nov 29 15:37:48 target-server sshd[2282]: pam_unix(sshd:session): session opened for user adminlab(uid=1000) by adminlab(uid=0)

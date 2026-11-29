@@ -1,0 +1,5 @@
+# A1 AFTER Verification - Root SSH Login Denied
+# Timestamp: 2026-11-29T09:50:50+07:00
+$ ssh -p 2220 -o BatchMode=yes -o PreferredAuthentications=password,publickey root@127.0.0.1 'id'
+root@127.0.0.1: Permission denied (publickey).
+EXIT_CODE=255

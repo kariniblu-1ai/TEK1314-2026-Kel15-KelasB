@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — KALTA FARM{% endblock %}
+{% block content %}
+<section class="error-wrap">
+  <p class="error-code">{{ code }}</p>
+  <h1>{{ message }}</h1>
+  <p class="muted">Kembali ke <a href="{{ url_for('index') }}">halaman utama</a>.</p>
+</section>
+{% endblock %}

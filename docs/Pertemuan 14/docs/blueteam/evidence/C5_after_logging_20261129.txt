@@ -1,0 +1,69 @@
+# C5 AFTER - Persistent Logging Active (journald, PostgreSQL, Nginx, Mosquitto, Bridge, UFW, rsyslog)
+# Timestamp: 2026-11-29T09:57:47+07:00
+=== /etc/systemd/journald.conf Storage ===
+Storage=persistent
+Archived and active journals take up 455.4M in the file system.
+=== logger test in journalctl ===
+Nov 29 09:57:46 target-server root[11328]: SOC-TEST-KALTA-20261129T095746 persistent logging verification from target-server
+=== PostgreSQL logging settings ===
+ log_connections 
+-----------------
+ on
+(1 row)
+
+ log_disconnections 
+--------------------
+ on
+(1 row)
+
+ log_min_duration_statement 
+----------------------------
+ 500ms
+(1 row)
+
+=== rsyslog service ===
+active
+=== /var/log/nginx/iot_access.log (last 10) ===
+127.0.0.1 - - [29/Nov/2026:09:57:46 +0700] "GET /login HTTP/2.0" 429 162 "-" "curl/8.5.0"
+127.0.0.1 - - [29/Nov/2026:09:57:46 +0700] "GET /login HTTP/2.0" 429 162 "-" "curl/8.5.0"
+127.0.0.1 - - [29/Nov/2026:09:57:46 +0700] "GET /login HTTP/2.0" 429 162 "-" "curl/8.5.0"
+127.0.0.1 - - [29/Nov/2026:09:57:46 +0700] "GET /login HTTP/2.0" 429 162 "-" "curl/8.5.0"
+127.0.0.1 - - [29/Nov/2026:09:57:46 +0700] "GET /login HTTP/2.0" 429 162 "-" "curl/8.5.0"
+127.0.0.1 - - [29/Nov/2026:09:57:46 +0700] "GET /login HTTP/2.0" 429 162 "-" "curl/8.5.0"
+127.0.0.1 - - [29/Nov/2026:09:57:46 +0700] "GET /login HTTP/2.0" 429 162 "-" "curl/8.5.0"
+127.0.0.1 - - [29/Nov/2026:09:57:46 +0700] "GET /login HTTP/2.0" 429 162 "-" "curl/8.5.0"
+127.0.0.1 - - [29/Nov/2026:09:57:46 +0700] "GET /login HTTP/2.0" 429 162 "-" "curl/8.5.0"
+192.168.50.20 - - [29/Nov/2026:09:57:46 +0700] "HEAD / HTTP/2.0" 302 0 "-" "curl/8.5.0"
+=== journalctl -u iot-dashboard (last 10) ===
+Nov 29 09:57:45 target-server gunicorn[11217]: 127.0.0.1 - - [29/Nov/2026:09:57:45 +0700] "POST /login HTTP/1.0" 200 1856 "-" "curl/8.5.0"
+Nov 29 09:57:45 target-server gunicorn[11216]: 127.0.0.1 - - [29/Nov/2026:09:57:45 +0700] "POST /login HTTP/1.0" 400 897 "-" "curl/8.5.0"
+Nov 29 09:57:45 target-server gunicorn[11216]: 127.0.0.1 - - [29/Nov/2026:09:57:45 +0700] "POST /api/v1/telemetry HTTP/1.0" 401 62 "-" "curl/8.5.0"
+Nov 29 09:57:45 target-server gunicorn[11217]: 127.0.0.1 - - [29/Nov/2026:09:57:45 +0700] "POST /api/v1/telemetry HTTP/1.0" 422 54 "-" "curl/8.5.0"
+Nov 29 09:57:45 target-server gunicorn[11216]: 192.168.50.20 - - [29/Nov/2026:09:57:45 +0700] "GET /login HTTP/1.0" 200 1699 "-" "curl/8.5.0"
+Nov 29 09:57:45 target-server gunicorn[11216]: 192.168.50.20 - - [29/Nov/2026:09:57:45 +0700] "POST /login HTTP/1.0" 302 207 "-" "curl/8.5.0"
+Nov 29 09:57:45 target-server gunicorn[11217]: 192.168.50.20 - - [29/Nov/2026:09:57:45 +0700] "POST /api/v1/setpoints HTTP/1.0" 403 54 "-" "curl/8.5.0"
+Nov 29 09:57:46 target-server gunicorn[11217]: 127.0.0.1 - - [29/Nov/2026:09:57:46 +0700] "GET /login HTTP/1.0" 200 1699 "-" "curl/8.5.0"
+Nov 29 09:57:46 target-server gunicorn[11216]: 127.0.0.1 - - [29/Nov/2026:09:57:46 +0700] "GET /health HTTP/1.0" 200 94 "-" "curl/8.5.0"
+Nov 29 09:57:46 target-server gunicorn[11216]: 192.168.50.20 - - [29/Nov/2026:09:57:46 +0700] "HEAD / HTTP/1.0" 302 0 "-" "curl/8.5.0"
+=== journalctl -u kalta-mqtt-bridge (last 10) ===
+Nov 29 09:57:39 target-server python[11145]: 2026-11-29 09:57:39,678 INFO kalta-bridge: bridge stopped
+Nov 29 09:57:39 target-server systemd[1]: kalta-mqtt-bridge.service: Deactivated successfully.
+Nov 29 09:57:39 target-server systemd[1]: Stopped kalta-mqtt-bridge.service - KALTA FARM MQTT to database bridge.
+Nov 29 09:57:39 target-server systemd[1]: kalta-mqtt-bridge.service: Consumed 1.195s CPU time.
+Nov 29 09:57:39 target-server systemd[1]: Started kalta-mqtt-bridge.service - KALTA FARM MQTT to database bridge.
+Nov 29 09:57:40 target-server python[11256]: 2026-11-29 09:57:40,891 INFO kalta-bridge: connected to MQTT broker 127.0.0.1:1883
+Nov 29 09:57:40 target-server python[11256]: 2026-11-29 09:57:40,891 INFO kalta-bridge: subscribed to kaltafarm/+/telemetry
+Nov 29 09:57:43 target-server python[11256]: 2026-11-29 09:57:43,265 INFO kalta-bridge: telemetry device=kaltafarm-01 topic=kaltafarm/kaltafarm-01/telemetry inserted=4 state_changed=True rejected=-
+Nov 29 09:57:43 target-server python[11256]: 2026-11-29 09:57:43,291 INFO kalta-bridge: telemetry device=kaltafarm-01 topic=kaltafarm/kaltafarm-01/telemetry inserted=0 state_changed=False rejected=ppm=9999_out_of_range,suhu=99_out_of_range,ph=99_out_of_range,level=999_out_of_range,pump_status=invalid
+Nov 29 09:57:45 target-server python[11256]: 2026-11-29 09:57:45,900 INFO kalta-bridge: published setpoint topic=kaltafarm/kaltafarm-01/setpoint payload={"device_id": "kaltafarm-01", "ph_target": 6.5, "ppm_target": 700.0, "ts": "2026-11-29T02:57:45.900629+00:00"}
+=== journalctl -u mosquitto (last 10) ===
+Nov 29 09:57:43 target-server mosquitto[11250]: 2026-11-29T09:57:43: No will message specified.
+Nov 29 09:57:43 target-server mosquitto[11250]: 2026-11-29T09:57:43: Sending CONNACK to auto-D8BEB242-70E0-018D-5E22-52B8E8212453 (0, 0)
+Nov 29 09:57:43 target-server mosquitto[11250]: 2026-11-29T09:57:43: Received PUBLISH from auto-D8BEB242-70E0-018D-5E22-52B8E8212453 (d0, q0, r0, m0, 'kaltafarm/kaltafarm-01/telemetry', ... (92 bytes))
+Nov 29 09:57:43 target-server mosquitto[11250]: 2026-11-29T09:57:43: Sending PUBLISH to kalta-bridge-11256 (d0, q0, r0, m0, 'kaltafarm/kaltafarm-01/telemetry', ... (92 bytes))
+Nov 29 09:57:43 target-server mosquitto[11250]: 2026-11-29T09:57:43: Received DISCONNECT from auto-D8BEB242-70E0-018D-5E22-52B8E8212453
+Nov 29 09:57:43 target-server mosquitto[11250]: 2026-11-29T09:57:43: Client auto-D8BEB242-70E0-018D-5E22-52B8E8212453 disconnected.
+Nov 29 09:57:45 target-server mosquitto[11250]: 2026-11-29T09:57:45: Received PUBLISH from kalta-bridge-11256 (d0, q1, r1, m2, 'kaltafarm/kaltafarm-01/setpoint', ... (110 bytes))
+Nov 29 09:57:45 target-server mosquitto[11250]: 2026-11-29T09:57:45: Sending PUBACK to kalta-bridge-11256 (m2, rc0)
+Nov 29 09:57:46 target-server mosquitto[11250]: 2026-11-29T09:57:46: New connection from 192.168.50.20:56068 on port 8883.
+Nov 29 09:57:46 target-server mosquitto[11250]: 2026-11-29T09:57:46: Client <unknown> closed its connection.

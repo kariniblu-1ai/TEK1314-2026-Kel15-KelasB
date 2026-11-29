@@ -1,0 +1,27 @@
+# B1 AFTER - UFW Firewall Default Deny + Whitelist (2222, 80, 443, 8883 on dmz 192.168.50.0/24)
+# Timestamp: 2026-11-29T09:52:43+07:00
+=== ufw status verbose ===
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+2222/tcp on enp0s9         ALLOW IN    10.0.4.2                   # Host NAT mgmt SSH
+2222/tcp on enp0s3         ALLOW IN    192.168.50.0/24            # KALTA lab SSH
+80/tcp on enp0s3           ALLOW IN    192.168.50.0/24            # KALTA lab HTTP redirect
+443/tcp on enp0s3          ALLOW IN    192.168.50.0/24            # KALTA lab HTTPS
+8883/tcp on enp0s3         ALLOW IN    192.168.50.0/24            # KALTA lab MQTT TLS
+
+=== ufw status numbered ===
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 2222/tcp on enp0s9         ALLOW IN    10.0.4.2                   # Host NAT mgmt SSH
+[ 2] 2222/tcp on enp0s3         ALLOW IN    192.168.50.0/24            # KALTA lab SSH
+[ 3] 80/tcp on enp0s3           ALLOW IN    192.168.50.0/24            # KALTA lab HTTP redirect
+[ 4] 443/tcp on enp0s3          ALLOW IN    192.168.50.0/24            # KALTA lab HTTPS
+[ 5] 8883/tcp on enp0s3         ALLOW IN    192.168.50.0/24            # KALTA lab MQTT TLS
+

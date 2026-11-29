@@ -1,0 +1,30 @@
+﻿---UFW_1883---
+2026-11-29T15:27:40.844276+07:00 target-server kernel: [UFW BLOCK] IN=enp0s3 OUT= MAC=08:00:27:ee:c3:26:08:00:27:ab:15:d4:08:00 SRC=192.168.50.10 DST=192.168.50.20 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=17348 DF PROTO=TCP SPT=55230 DPT=1883 WINDOW=64240 RES=0x00 SYN URGP=0 
+2026-11-29T15:27:41.875631+07:00 target-server kernel: [UFW BLOCK] IN=enp0s3 OUT= MAC=08:00:27:ee:c3:26:08:00:27:ab:15:d4:08:00 SRC=192.168.50.10 DST=192.168.50.20 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=17349 DF PROTO=TCP SPT=55230 DPT=1883 WINDOW=64240 RES=0x00 SYN URGP=0 
+2026-11-29T15:27:42.898333+07:00 target-server kernel: [UFW BLOCK] IN=enp0s3 OUT= MAC=08:00:27:ee:c3:26:08:00:27:ab:15:d4:08:00 SRC=192.168.50.10 DST=192.168.50.20 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=17350 DF PROTO=TCP SPT=55230 DPT=1883 WINDOW=64240 RES=0x00 SYN URGP=0 
+2026-11-29T15:27:43.922338+07:00 target-server kernel: [UFW BLOCK] IN=enp0s3 OUT= MAC=08:00:27:ee:c3:26:08:00:27:ab:15:d4:08:00 SRC=192.168.50.10 DST=192.168.50.20 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=17351 DF PROTO=TCP SPT=55230 DPT=1883 WINDOW=64240 RES=0x00 SYN URGP=0 
+2026-11-29T15:27:44.946606+07:00 target-server kernel: [UFW BLOCK] IN=enp0s3 OUT= MAC=08:00:27:ee:c3:26:08:00:27:ab:15:d4:08:00 SRC=192.168.50.10 DST=192.168.50.20 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=17352 DF PROTO=TCP SPT=55230 DPT=1883 WINDOW=64240 RES=0x00 SYN URGP=0 
+---MOSQUITTO---
+Nov 29 15:30:38 target-server mosquitto[821]: 2026-11-29T15:30:38: Received PINGREQ from kalta-bridge-1101
+Nov 29 15:30:38 target-server mosquitto[821]: 2026-11-29T15:30:38: Sending PINGRESP to kalta-bridge-1101
+Nov 29 15:31:38 target-server mosquitto[821]: 2026-11-29T15:31:38: Received PINGREQ from kalta-bridge-1101
+Nov 29 15:31:38 target-server mosquitto[821]: 2026-11-29T15:31:38: Sending PINGRESP to kalta-bridge-1101
+Nov 29 15:32:38 target-server mosquitto[821]: 2026-11-29T15:32:38: Received PINGREQ from kalta-bridge-1101
+Nov 29 15:32:38 target-server mosquitto[821]: 2026-11-29T15:32:38: Sending PINGRESP to kalta-bridge-1101
+Nov 29 15:33:38 target-server mosquitto[821]: 2026-11-29T15:33:38: Received PINGREQ from kalta-bridge-1101
+Nov 29 15:33:38 target-server mosquitto[821]: 2026-11-29T15:33:38: Sending PINGRESP to kalta-bridge-1101
+Nov 29 15:34:38 target-server mosquitto[821]: 2026-11-29T15:34:38: Received PINGREQ from kalta-bridge-1101
+Nov 29 15:34:38 target-server mosquitto[821]: 2026-11-29T15:34:38: Sending PINGRESP to kalta-bridge-1101
+---NGINX_ACCESS---
+192.168.50.10 - - [29/Nov/2026:15:00:54 +0700] "GET /HNAP1 HTTP/1.1" 404 898 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+192.168.50.10 - - [29/Nov/2026:15:00:54 +0700] "GET /evox/about HTTP/1.1" 404 898 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+192.168.50.10 - - [29/Nov/2026:15:00:54 +0700] "GET / HTTP/1.0" 302 199 "-" "-"
+192.168.50.10 - - [29/Nov/2026:15:00:54 +0700] "GET / HTTP/1.1" 302 199 "-" "-"
+192.168.50.10 - - [29/Nov/2026:15:01:23 +0700] "HEAD / HTTP/2.0" 302 0 "-" "curl/8.20.0"
+192.168.50.10 - - [29/Nov/2026:15:29:29 +0700] "POST /api/v1/telemetry HTTP/2.0" 401 62 "-" "curl/8.20.0"
+192.168.50.10 - - [29/Nov/2026:15:29:54 +0700] "POST /api/v1/telemetry HTTP/2.0" 401 62 "-" "curl/8.20.0"
+192.168.50.10 - - [29/Nov/2026:15:30:28 +0700] "POST /api/v1/telemetry HTTP/2.0" 401 62 "-" "curl/8.20.0"
+192.168.50.10 - - [29/Nov/2026:15:30:41 +0700] "GET /login HTTP/2.0" 200 1699 "-" "curl/8.20.0"
+192.168.50.10 - - [29/Nov/2026:15:31:04 +0700] "POST /login HTTP/2.0" 200 1856 "-" "curl/8.20.0"
+192.168.50.10 - - [29/Nov/2026:15:31:41 +0700] "POST /login HTTP/2.0" 200 1856 "-" "curl/8.20.0"
+192.168.50.10 - - [29/Nov/2026:15:31:54 +0700] "GET /api/v1/readings?node=node-ppm HTTP/2.0" 401 52 "-" "curl/8.20.0"

@@ -1,0 +1,10 @@
+# B1 BEFORE â€” UFW Firewall Status (Baseline Inactive + Prior Friend Over-Permissive State Note)
+# Timestamp: 2026-11-29T09:48:56+07:00
+=== ufw status verbose ===
+Status: inactive
+=== ufw status numbered ===
+Status: inactive
+
+# Note: On pre-audit-friend snapshot (see 00_friend_target_audit_20261129.txt), UFW had:
+#   Anywhere ALLOW IN 192.168.50.0/24  (exposed ALL ports to attacker subnet)
+#   1883/tcp ALLOW IN Anywhere         (exposed plaintext MQTT)

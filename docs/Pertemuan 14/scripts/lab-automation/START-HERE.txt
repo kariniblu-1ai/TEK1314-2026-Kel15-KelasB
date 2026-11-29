@@ -1,0 +1,32 @@
+KALTA FARM - MULAI DARI SINI
+================================
+
+1. Ekstrak ZIP ke E:\KALTA-lab (jangan C:).
+2. Buka PowerShell di folder KALTA-lab-automation.
+3. Pastikan ketiga VM mati, lalu:
+
+   powershell -ExecutionPolicy Bypass -File .\host\Start-Here.ps1 -EnableNat
+
+4. Ikuti prompt nama VM. Setelah VM hidup, atur IP guest:
+   - target 192.168.56.20 (guest/kalta-target.sh network --interface enp0s8)
+   - Kali   192.168.56.10 (guest/kalta-kali.sh --interface eth0)
+   - SO     192.168.56.30 (lewat Setup/nmtui SO, lalu guest/kalta-so-check.sh)
+
+5. Baseline target:
+   sudo bash /tmp/kalta-automation/guest/kalta-target.sh baseline
+   -> ambil snapshot VirtualBox "01-baseline"
+
+6. Hardening (dari Windows, otomatis):
+   powershell -ExecutionPolicy Bypass -File .\host\Invoke-TargetSetup.ps1 `
+     -Stage all -TargetSshHost 192.168.56.20 -TargetSshUser blueadmin
+
+7. Ambil evidence:
+   scp -r blueadmin@192.168.56.20:/home/blueadmin/kalta-evidence E:\KALTA-evidence
+
+8. Matikan NAT sebelum Phase 2 (semua VM harus mati):
+   powershell -ExecutionPolicy Bypass -File .\host\Set-KaltaVMs.ps1 -DisableNat
+   powershell -ExecutionPolicy Bypass -File .\host\Start-KaltaVMs.ps1
+
+9. Baca README.md bagian 8-10 untuk Phase 2, checklist, dan ekspor OVA.
+
+Jangan menandai kontrol selesai tanpa output asli dari VM.

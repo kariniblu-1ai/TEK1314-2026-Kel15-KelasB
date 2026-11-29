@@ -1,0 +1,29 @@
+Error: Protocol error
+Client null sending CONNECT
+OpenSSL Error while trying to get the error[0]: error:0A000086:SSL routines::certificate verify failed
+HTTP/2 401 
+server: nginx
+date: Sun, 29 Nov 2026 08:29:29 GMT
+content-type: application/json
+content-length: 62
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+HTTP/2 401 
+server: nginx
+date: Sun, 29 Nov 2026 08:30:28 GMT
+content-type: application/json
+content-length: 62
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+            <div class="flash flash-error">Username atau password salah.</div>
+XSS_SAFE_ESCAPED
+HTTP/2 401 
+server: nginx
+date: Sun, 29 Nov 2026 08:31:54 GMT
+content-type: application/json
+content-length: 52
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer

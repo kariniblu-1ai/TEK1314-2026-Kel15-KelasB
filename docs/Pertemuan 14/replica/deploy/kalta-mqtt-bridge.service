@@ -1,0 +1,29 @@
+[Unit]
+Description=KALTA FARM MQTT to database bridge
+Documentation=file:///opt/iot-dashboard/README.md
+After=network-online.target mosquitto.service postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=iotapp
+Group=iotapp
+WorkingDirectory=/opt/iot-dashboard
+EnvironmentFile=/etc/iot-dashboard.env
+ExecStart=/opt/iot-dashboard/venv/bin/python mqtt_bridge.py
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/opt/iot-dashboard/instance
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
