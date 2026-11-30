@@ -5,6 +5,7 @@
 
 ## Tautan Cepat Deliverable Pertemuan 14
 
+- **Incident Report PDF (NIST SP 800-61r2):** [docs/Incident_Report_KALTA_FARM_Kelompok15.pdf](docs/Incident_Report_KALTA_FARM_Kelompok15.pdf)
 - **Video Demo Live Ber-Caption (1280x800 MP4):** [docs/demo_kalta_farm_20261129.mp4](docs/demo_kalta_farm_20261129.mp4)
 - **Hardening Checklist (14/15 Selesai):** [docs/blueteam/hardening_checklist.md](docs/blueteam/hardening_checklist.md)
 - **Purple Team Loop 5 Tahap (RT-01, RT-02, RT-03 ✅):** [docs/purple-team-log.md](docs/purple-team-log.md)
